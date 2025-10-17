@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - Wall
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - Obstacle
+  - Water
+  - UI
+  - HideAble
+  - LightMask
+  - FOV_Player0
+  - FOV_Player1
+  - FOV_Player2
+  - FOV_Player3
+  - FOV_Player4
+  - FOV_Player5
+  - FOV_Player6
+  - FOV_Player7
+  - FOV_Player8
+  - FOV_Player9
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  m_RenderingLayers:
+  - Default
