@@ -10,11 +10,17 @@ public class PlayerInteractor : MonoBehaviour
 
     [SerializeField] AudioClip _pickUp;
 
+    PlayerManager _playerManager;
+
+    private void Start()
+    {
+        _playerManager = GetComponent<PlayerManager>();
+    }
 
     private void Update()
     {
         HandlePickUp();
-        Handle_inventoryInput();
+        HandleInventoryInput();
         HandleInteraction();
     }
 
@@ -57,20 +63,20 @@ public class PlayerInteractor : MonoBehaviour
 
             if (useableDist < interactableDist * 0.7f)
             {
-                useable.Use(PlayerManager.Instance);
+                useable.Use(_playerManager);
             }
             else
             {
-                interactable.Interact(PlayerManager.Instance);
+                interactable.Interact(_playerManager);
             }
         }
         else if (interactable != null)
         {
-            interactable.Interact(PlayerManager.Instance);
+            interactable.Interact(_playerManager);
         }
         else if (useable != null)
         {
-            useable.Use(PlayerManager.Instance);
+            useable.Use(_playerManager);
         }
     }
 
@@ -81,39 +87,40 @@ public class PlayerInteractor : MonoBehaviour
         var pickable = FindClosestInteractable<IPickable>();
         if (pickable != null)
         {
-            if (PlayerManager.Instance.Inventory.TryAdd(pickable, _currentSlot))
+            if (_playerManager.inventory.TryAdd(pickable, _currentSlot))
             {
-                pickable.OnPickup(PlayerManager.Instance);
-                AudioSource _audioSourse = PlayerManager.Instance.audioSource;
+                pickable.OnPickup(_playerManager);
+                AudioSource _audioSourse = _playerManager.audioSource;
                 _audioSourse.clip = _pickUp;
                 _audioSourse.Play();
             }
         }
     }
 
-    private void Handle_inventoryInput()
+    private void HandleInventoryInput()
     {
         for (int i = 0; i < 5; i++)
         {
             if (Input.GetKeyDown(KeyCode.Alpha1 + i))
             {
                 _currentSlot = i;
+                _playerManager.inventoryUI.UpdateUI();
             }
         }
 
-        if (Input.GetKeyDown(KeyCode.T))
+        if (Input.GetMouseButtonDown(0))
         {
-            if (_currentSlot < PlayerManager.Instance.Inventory.Slots.Count)
+            if (_currentSlot < _playerManager.inventory.Slots.Count)
             {
-                PlayerManager.Instance.Inventory.UseItem(_currentSlot);
+                _playerManager.inventory.UseItem(_currentSlot);
             }
         }
 
         if (Input.GetKeyDown(KeyCode.G))
         {
-            if (_currentSlot < PlayerManager.Instance.Inventory.Slots.Count)
+            if (_currentSlot < _playerManager.inventory.Slots.Count)
             {
-                PlayerManager.Instance.Inventory.Remove(_currentSlot);
+                _playerManager.inventory.Remove(_currentSlot);
             }
         }
     }

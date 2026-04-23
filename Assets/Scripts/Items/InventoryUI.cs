@@ -15,16 +15,13 @@ public class InventoryUI : MonoBehaviour
     List<Image> _slotIcons = new List<Image>();
     List<Image> _slotImages = new List<Image>();
     Inventory _inventory;
+    PlayerManager _playerManager;
 
     private void Start()
     {
-        _inventory = PlayerManager.Instance.Inventory;
+        _playerManager = GetComponentInParent<PlayerManager>();
+        _inventory = _playerManager.inventory;
         InitializeSlots();
-    }
-
-    private void Update()
-    {
-        UpdateUI();
     }
 
     private void InitializeSlots()
@@ -72,7 +69,7 @@ public class InventoryUI : MonoBehaviour
                 _slotsParent.GetChild(i).Find("Count").GetComponent<TMP_Text>().text = "";
             }
 
-            _slotImages[i].sprite = (PlayerManager.Instance.playerInteractor.CurrentSlot == i)
+            _slotImages[i].sprite = (_playerManager.playerInteractor.CurrentSlot == i)
                 ? _selectionHighlight
                 : _notSelectionHighlight;
         }

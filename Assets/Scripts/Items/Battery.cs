@@ -9,7 +9,7 @@ public class Battery : PickableObject, IUseable
 
     public void Use(PlayerManager player)
     {
-        player.Flashlight.Recharge(_chargeAmount);
+        player.flashlight.Recharge(_chargeAmount);
         AudioSource _audioSourse = player.audioSource;
         _audioSourse.clip = _batterySound;
         _audioSourse.Play();

@@ -12,7 +12,7 @@ public class CraftingUI : MonoBehaviour
     [SerializeField] GameObject recipeButtonPrefab;
 
     private Workstation currentWorkstation;
-    private Inventory playerInventory;
+    private PlayerManager currentPlayer;
 
     private void Awake()
     {
@@ -20,10 +20,10 @@ public class CraftingUI : MonoBehaviour
         craftingPanel.SetActive(false);
     }
 
-    public void ShowCraftingMenu(Workstation workstation, Inventory inventory)
+    public void ShowCraftingMenu(Workstation workstation, PlayerManager player)
     {
         currentWorkstation = workstation;
-        playerInventory = inventory;
+        currentPlayer = player;
         craftingPanel.SetActive(true);
 
         foreach (Transform child in recipesContainer)
@@ -31,7 +31,7 @@ public class CraftingUI : MonoBehaviour
             Destroy(child.gameObject);
         }
 
-        foreach (var recipe in workstation.availableRecipes)
+        foreach (var recipe in workstation.AvailableRecipes)
         {
             var buttonObj = Instantiate(recipeButtonPrefab, recipesContainer);
             var button = buttonObj.GetComponent<Button>();
@@ -45,7 +45,7 @@ public class CraftingUI : MonoBehaviour
 
             text.text = $"{recipe.recipeName}\n<size=70%>{costText}</size>";
 
-            bool canCraft = currentWorkstation.CanCraft(recipe, playerInventory);
+            bool canCraft = currentWorkstation.CanCraft(recipe, currentPlayer.inventory);
             button.interactable = canCraft;
 
             button.onClick.AddListener(() => CraftRecipe(recipe));
@@ -59,7 +59,7 @@ public class CraftingUI : MonoBehaviour
 
     private void CraftRecipe(Recipe recipe)
     {
-        currentWorkstation.Craft(recipe, playerInventory);
+        currentWorkstation.Craft(recipe, currentPlayer);
     }
 
     private void Update()

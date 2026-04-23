@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 
 public class Inventory : MonoBehaviour
 {
@@ -8,6 +9,8 @@ public class Inventory : MonoBehaviour
     public List<InventoryItem> Slots { get; private set; }
     public int MaxSlots => _maxSlots;
     [SerializeField] AudioClip _drop;
+
+    PlayerManager _playerManager;
 
     private void Awake()
     {
@@ -18,6 +21,11 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        _playerManager = GetComponent<PlayerManager>();
+    }
+
     public bool TryAdd(IPickable item, int preferredSlot = -1)
     {
         for (int i = 0; i < Slots.Count; i++)
@@ -26,7 +34,8 @@ public class Inventory : MonoBehaviour
                 Slots[i].CurrentStack < Slots[i].MaxStack)
             {
                 Slots[i].TryAddToStack(item);
-                item.OnPickup(PlayerManager.Instance);
+                item.OnPickup(_playerManager);
+                _playerManager.inventoryUI.UpdateUI();
                 return true;
             }
         }
@@ -36,7 +45,8 @@ public class Inventory : MonoBehaviour
             if (Slots[preferredSlot] == null)
             {
                 Slots[preferredSlot] = new InventoryItem(item);
-                item.OnPickup(PlayerManager.Instance);
+                item.OnPickup(_playerManager);
+                _playerManager.inventoryUI.UpdateUI();
                 return true;
             }
         }
@@ -46,7 +56,8 @@ public class Inventory : MonoBehaviour
             if (Slots[i] == null)
             {
                 Slots[i] = new InventoryItem(item);
-                item.OnPickup(PlayerManager.Instance);
+                item.OnPickup(_playerManager);
+                _playerManager.inventoryUI.UpdateUI();
                 return true;
             }
         }
@@ -61,15 +72,17 @@ public class Inventory : MonoBehaviour
         var item = Slots[slotIndex].RemoveFromStack();
         if (item != null)
         {
-            item.OnDrop(PlayerManager.Instance);
-            AudioSource _audioSourse = PlayerManager.Instance.audioSource;
+            item.OnDrop(_playerManager);
+            AudioSource _audioSourse = _playerManager.audioSource;
             _audioSourse.clip = _drop;
             _audioSourse.Play();
+            _playerManager.inventoryUI.UpdateUI();
         }
 
         if (Slots[slotIndex].IsEmpty)
         {
             Slots[slotIndex] = null;
+            _playerManager.inventoryUI.UpdateUI();
         }
     }
 
@@ -81,12 +94,14 @@ public class Inventory : MonoBehaviour
         if (item is IUseable useable)
         {
             Slots[slotIndex].RemoveFromStack();
-            useable.Use(PlayerManager.Instance);
+            useable.Use(_playerManager);
 
             if (Slots[slotIndex].IsEmpty)
             {
                 Slots[slotIndex] = null;
             }
+
+            _playerManager.inventoryUI.UpdateUI();
         }
     }
 
@@ -113,6 +128,7 @@ public class Inventory : MonoBehaviour
 
         for (int i = 0; i < Slots.Count; i++)
         {
+            _playerManager.inventoryUI.UpdateUI();
             if (Slots[i] == null || Slots[i].IsEmpty) continue;
 
             var pickable = Slots[i].Items[0] as PickableObject;

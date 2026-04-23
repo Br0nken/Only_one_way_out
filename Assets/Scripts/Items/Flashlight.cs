@@ -4,7 +4,6 @@ using UnityEngine.Rendering.Universal;
 public class Flashlight : MonoBehaviour
 {
     [Header("Настройки")]
-    [SerializeField] float _rotationSpeed = 200f;
     [SerializeField] float _maxBattery = 100f;
     [SerializeField] float _drainSpeed = 1f;
 
@@ -21,10 +20,14 @@ public class Flashlight : MonoBehaviour
     [SerializeField] AudioClip _switchOff;
 
     public float CurrentBattery => _currentBattery;
+    public float MaxBattery => _maxBattery;
+
+    PlayerManager _playerManager;
 
     private void Start()
     {
         _currentBattery = _maxBattery;
+        _playerManager = GetComponentInParent<PlayerManager>();
         _audioSource = GetComponent<AudioSource>();
     }
 
@@ -35,6 +38,7 @@ public class Flashlight : MonoBehaviour
         if (_isOn)
         {
             _currentBattery -= _drainSpeed * Time.deltaTime;
+            _playerManager.playerUI.UpdateUIBattery();
 
             if (_currentBattery <= 0)
             {
@@ -43,7 +47,7 @@ public class Flashlight : MonoBehaviour
             }
         }
 
-        if (Input.GetMouseButtonDown(0) && _currentBattery > 0)
+        if (Input.GetMouseButtonDown(1) && _currentBattery > 0)
         {
             Toggle(!_isOn);
         }

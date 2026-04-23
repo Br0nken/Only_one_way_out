@@ -9,6 +9,11 @@ public abstract class PickableObject : MonoBehaviour, IPickable
     public int StackSize => _itemData.maxStackSize;
     public ItemData ItemData => _itemData;
 
+    void Start()
+    {
+        transform.parent = null;
+    }
+
     public virtual void OnPickup(PlayerManager player)
     {
         gameObject.SetActive(false);
