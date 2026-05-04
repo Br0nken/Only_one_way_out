@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e43b9bcb56dba646a4d5709fceb9a08, type: 3}
+  m_Name: Adrenaline
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  recipeName: "\u0410\u0434\u0440\u0435\u043D\u0430\u043B\u0438\u043D"
+  requiredItems:
+  - itemData: {fileID: 11400000, guid: a89a666d83fac404eaf26dd43fdcb974, type: 2}
+    requiredCount: 1
+  - itemData: {fileID: 11400000, guid: 3b995d4d4d3f1a743868c86b658af969, type: 2}
+    requiredCount: 1
+  resultPrefab: {fileID: 2610664303137330210, guid: 04385a2af25985048b913063683e66a3, type: 3}
+  resultCount: 1
+  workstationType: 1

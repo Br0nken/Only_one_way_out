@@ -10,6 +10,7 @@ public class PlayerManager : MonoBehaviour
     public AudioSource audioSource;
     public PlayerUI playerUI;
     public InventoryUI inventoryUI;
+    public PlayerMovement playerMovement;
 
     private void Awake()
     {
@@ -21,5 +22,6 @@ public class PlayerManager : MonoBehaviour
         playerHealth = GetComponent<PlayerHealth>();
         audioSource = GetComponent<AudioSource>();
         playerUI = GetComponent<PlayerUI>();
+        playerMovement = GetComponent<PlayerMovement>();
     }
 }

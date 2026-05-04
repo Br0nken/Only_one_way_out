@@ -21,4 +21,4 @@ MonoBehaviour:
   minCount: 0
   maxCount: 999
   value: 10
-  prefab: {fileID: 0}
+  prefab: {fileID: 2610664303137330210, guid: eadf186a9cccbee4fae84413931bdd2a, type: 3}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e43b9bcb56dba646a4d5709fceb9a08, type: 3}
+  m_Name: Barricade
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  recipeName: "\u0411\u0430\u0440\u0440\u0438\u043A\u0430\u0434\u0430"
+  requiredItems:
+  - itemData: {fileID: 11400000, guid: b82b21c5df778af499153b106e23e5b3, type: 2}
+    requiredCount: 2
+  - itemData: {fileID: 11400000, guid: f2df022b402091742bf7c38ecfa0c6e6, type: 2}
+    requiredCount: 2
+  resultPrefab: {fileID: 2610664303137330210, guid: 2f5548faba03626419d8cc83d159f1ba, type: 3}
+  resultCount: 1
+  workstationType: 0

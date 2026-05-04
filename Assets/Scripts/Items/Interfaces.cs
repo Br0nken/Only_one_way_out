@@ -20,3 +20,13 @@ public interface IInteractable
     void Interact(PlayerManager player);
     bool CanInteract(PlayerManager player);
 }
+
+public interface IDamageable
+{
+    void TakeDamage(float amount);
+}
+
+public interface IStunnable
+{
+    void Stun(float duration);
+}

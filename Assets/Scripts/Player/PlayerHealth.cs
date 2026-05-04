@@ -1,11 +1,18 @@
 using UnityEngine;
+using System.Collections;
 
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour, IDamageable
 {
-    float _playerHealthPoints = 10f;
+    float _playerHealthPoints = 30f;
     public float PlayerHealthPoints => _playerHealthPoints;
 
     [SerializeField] float _maxHealthPoints;
+
+    [Header("Audio")]
+    [SerializeField] AudioSource _audioSource;
+    [SerializeField] AudioClip _damageSound;
+
+    float _damageMultiplier = 1f;
 
     public float MaxHealthPoints => _maxHealthPoints;
 
@@ -24,7 +31,19 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
-        _playerHealthPoints = Mathf.Max(0, _playerHealthPoints - amount);
+        _playerHealthPoints = Mathf.Max(0, _playerHealthPoints - amount*_damageMultiplier);
+        _audioSource?.PlayOneShot(_damageSound);
         _playerManager.playerUI.UpdateUIHealth();
+        if (_playerHealthPoints <= 0)
+        {
+            GameManager.Instance.PlayerDied();
+        }
+    }
+
+    public IEnumerator DamageMultiplierRoutine(float multi, float time)
+    {
+        _damageMultiplier = multi;
+        yield return new WaitForSeconds(time);
+        _damageMultiplier = 1f;
     }
 }

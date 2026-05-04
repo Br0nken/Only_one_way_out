@@ -1,0 +1,44 @@
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+public class EndScreenUI : MonoBehaviour
+{
+    [SerializeField] TMP_Text titleText;
+    [SerializeField] Button primaryButton;
+    [SerializeField] Button secondaryButton;
+    [SerializeField] GameObject bars;
+
+    public void Setup(bool success)
+    {
+        if (success)
+        {
+            titleText.text = " ¬Œ“¿ ¬€œŒÀÕ≈Õ¿";
+
+            primaryButton.GetComponentInChildren<TMP_Text>().text = "œÓ‰ÓÎÊËÚ¸";
+            primaryButton.onClick.RemoveAllListeners();
+            primaryButton.onClick.AddListener(() =>
+            {
+                GameManager.Instance.Restart();
+            });
+        }
+        else
+        {
+            titleText.text = "»√–¿ Œ ŒÕ◊≈Õ¿";
+
+            primaryButton.GetComponentInChildren<TMP_Text>().text = "ÕÓ‚‡ˇ Ë„‡";
+            primaryButton.onClick.RemoveAllListeners();
+            primaryButton.onClick.AddListener(() =>
+            {
+                GameManager.Instance.Restart();
+            });
+        }
+
+        secondaryButton.GetComponentInChildren<TMP_Text>().text = "¬ ÏÂÌ˛";
+        secondaryButton.onClick.RemoveAllListeners();
+        secondaryButton.onClick.AddListener(() =>
+        {
+            GameManager.Instance.MainMenu();
+        });
+    }
+}

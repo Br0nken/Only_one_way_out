@@ -1,15 +1,19 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System.Collections.Generic;
 
 public class CraftingUI : MonoBehaviour
 {
     public static CraftingUI Instance;
 
+    [Header("UI")]
     [SerializeField] GameObject craftingPanel;
     [SerializeField] Transform recipesContainer;
     [SerializeField] GameObject recipeButtonPrefab;
+
+    [Header("Uses UI (ВАЖНО)")]
+    [SerializeField] private TMP_Text usesText;
+    [SerializeField] private TMP_Text workstationNameText;
 
     private Workstation currentWorkstation;
     private PlayerManager currentPlayer;
@@ -24,14 +28,23 @@ public class CraftingUI : MonoBehaviour
     {
         currentWorkstation = workstation;
         currentPlayer = player;
+
         craftingPanel.SetActive(true);
 
+        player.playerUI.HideUIBars();
+
+        RefreshUI();
+        UpdateUsesInternal();
+    }
+
+    public void RefreshUI()
+    {
         foreach (Transform child in recipesContainer)
         {
             Destroy(child.gameObject);
         }
 
-        foreach (var recipe in workstation.AvailableRecipes)
+        foreach (var recipe in currentWorkstation.AvailableRecipes)
         {
             var buttonObj = Instantiate(recipeButtonPrefab, recipesContainer);
             var button = buttonObj.GetComponent<Button>();
@@ -52,14 +65,32 @@ public class CraftingUI : MonoBehaviour
         }
     }
 
-    public void HideCraftingMenu()
+    public void UpdateUses(int current, int max)
     {
-        craftingPanel.SetActive(false);
+        if (usesText == null) return;
+
+        usesText.text = $"Использования: {current}/{max}";
+    }
+
+    private void UpdateUsesInternal()
+    {
+        if (currentWorkstation == null) return;
+        UpdateUses(currentWorkstation.GetCurrentUses(), currentWorkstation.GetMaxUses());
     }
 
     private void CraftRecipe(Recipe recipe)
     {
         currentWorkstation.Craft(recipe, currentPlayer);
+
+        RefreshUI();
+        UpdateUsesInternal();
+    }
+
+    public void HideCraftingMenu()
+    {
+        craftingPanel.SetActive(false);
+        if (usesText != null)
+            usesText.text = "";
     }
 
     private void Update()
@@ -67,6 +98,7 @@ public class CraftingUI : MonoBehaviour
         if (craftingPanel.activeInHierarchy && Input.GetKeyDown(KeyCode.Escape))
         {
             HideCraftingMenu();
+            currentPlayer.playerUI.ShowUIBars();
         }
     }
 }

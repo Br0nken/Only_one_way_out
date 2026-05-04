@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e43b9bcb56dba646a4d5709fceb9a08, type: 3}
+  m_Name: Reinforced battery
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  recipeName: "\u0423\u0441\u0438\u043B\u0435\u043D\u043D\u0430\u044F \u0431\u0430\u0442\u0430\u0440\u0435\u0439\u043A\u0430"
+  requiredItems:
+  - itemData: {fileID: 11400000, guid: 6e27270fe48d05d4a971e01505d6141b, type: 2}
+    requiredCount: 1
+  - itemData: {fileID: 11400000, guid: f9e0f7312e989ec4c8cb9ea4942d56c6, type: 2}
+    requiredCount: 2
+  resultPrefab: {fileID: 2610664303137330210, guid: 2c64741c426744d40bcf53b8082be350, type: 3}
+  resultCount: 1
+  workstationType: 2

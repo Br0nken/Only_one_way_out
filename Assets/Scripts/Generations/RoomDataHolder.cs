@@ -11,6 +11,8 @@ public class RoomDataHolder : MonoBehaviour
 
     [Header("Loot")]
     public List<Transform> LootSpawnPoints = new List<Transform>();
+    [Header("Light")]
+    public List<GameObject> Lights;
 
     public RoomData GetRoomData(Vector2Int worldPos)
     {
@@ -35,5 +37,11 @@ public class RoomDataHolder : MonoBehaviour
         }
 
         return data;
+    }
+
+    public void SetLights(bool on)
+    {
+        foreach (var l in Lights)
+            l.SetActive(on);
     }
 }

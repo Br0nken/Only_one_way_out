@@ -12,16 +12,67 @@ public class PlayerInteractor : MonoBehaviour
 
     PlayerManager _playerManager;
 
+    public bool IsInteractingNow = false;
+
     private void Start()
     {
         _playerManager = GetComponent<PlayerManager>();
     }
 
+    private void UpdateInteractionHint()
+    {
+        var interactable = FindClosestInteractable<IInteractable>();
+        var useable = FindClosestInteractable<IUseable>();
+        var pickable = FindClosestInteractable<IPickable>();
+
+        string hint = "";
+
+        bool hasSomething = false;
+
+        if (pickable != null)
+        {
+            hasSomething = true;
+            hint += "подобрать [E]\n";
+        }
+
+        if (useable != null)
+        {
+            hasSomething = true;
+            hint += "использовать [F]\n";
+        }
+
+        if (interactable != null)
+        {
+            if (interactable is QuotaPit pit)
+            {
+                if (!pit.CanInteract(_playerManager))
+                {
+                    InteractionHintUI.Instance.Hide();
+                    return;
+                }
+
+                hasSomething = true;
+                hint += interactable.InteractionText;
+            }
+            else
+            {
+                hasSomething = true;
+                hint += interactable.InteractionText;
+            }
+        }
+
+        if (hasSomething)
+            InteractionHintUI.Instance.Show(hint);
+        else
+            InteractionHintUI.Instance.Hide();
+    }
     private void Update()
     {
+        if (IsInteractingNow) return;
         HandlePickUp();
         HandleInventoryInput();
         HandleInteraction();
+        UpdateInteractionHint();
     }
 
     private T FindClosestInteractable<T>() where T : class

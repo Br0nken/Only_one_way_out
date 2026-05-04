@@ -823,6 +823,9 @@ public class RoomPlacer
         {
             occupiedTiles.Add(tile + room.WorldPosition);
         }
+
+        // НОВОЕ: регистрируем связи между тайлами внутри комнаты
+        GridManager.RegisterRoomConnections(room);
     }
 
     private BoundsInt GetRoomBounds(RoomData room)

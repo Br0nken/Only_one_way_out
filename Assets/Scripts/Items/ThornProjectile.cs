@@ -2,22 +2,29 @@ using UnityEngine;
 
 public class ThornProjectile : MonoBehaviour
 {
-    [SerializeField] float _damage = 15f;
-    [SerializeField] float _stunDuration = 3f;
+    [SerializeField] float _stunDuration = 1f;
 
-    private void OnTriggerEnter2D(Collider2D other)
+    [Header("Audio")]
+    [SerializeField] AudioSource _audioSource;
+    [SerializeField] AudioClip _thornSound;
+
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        PlayerManager player = other.GetComponent<PlayerManager>();
-        if (player != null)
+        if (collision.CompareTag("Wall"))
         {
-            player.playerHealth.TakeDamage(_damage);
             Destroy(gameObject);
-            return;
         }
-
-        if (other.CompareTag("Wall"))
+        
+        if (collision.CompareTag("Monster"))
         {
-            Destroy(gameObject);
+            _audioSource?.PlayOneShot(_thornSound);
+            gameObject.GetComponent<SpriteRenderer>().enabled = false;
+            IStunnable stunnable = collision.GetComponent<IStunnable>();
+            if (stunnable != null)
+            {
+                stunnable.Stun(_stunDuration);
+            }
+            Destroy(gameObject, 2f);
         }
     }
 }

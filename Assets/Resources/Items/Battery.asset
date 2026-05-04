@@ -16,9 +16,9 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: fa6dff70a794a1d40ac2f3827887215a, type: 3}
   isStackable: 1
   maxStackSize: 5
-  zones: 03000000
+  zones: 02000000
   baseWeight: 10
-  minCount: 10
+  minCount: 6
   maxCount: 999
   value: 10
   prefab: {fileID: 2610664303137330210, guid: 855492b189b3fa1488e8a13b6d7b8849, type: 3}

@@ -14,13 +14,30 @@ public class LootManager : MonoBehaviour
 
         int totalLootCount = Mathf.RoundToInt(rooms.Count * lootPerRoom);
 
-        // 1. Группировка по зонам
+        // Группируем комнаты по зонам
         var roomsByZone = rooms
             .GroupBy(r => r.ZoneType)
             .ToDictionary(g => g.Key, g => g.ToList());
 
-        List<ItemData> globalPool = new List<ItemData>();
+        // Собираем ВСЕ спаунпоинты по зонам
+        Dictionary<RoomZoneType, List<Transform>> zoneSpawnPoints = new();
 
+        foreach (var room in rooms)
+        {
+            var holder = room.RoomObject.GetComponent<RoomDataHolder>();
+
+            if (holder == null || holder.LootSpawnPoints == null)
+                continue;
+
+            if (!zoneSpawnPoints.ContainsKey(room.ZoneType))
+                zoneSpawnPoints[room.ZoneType] = new List<Transform>();
+
+            zoneSpawnPoints[room.ZoneType].AddRange(holder.LootSpawnPoints);
+        }
+
+        int totalSpawned = 0;
+
+        // Работаем по каждой зоне отдельно
         foreach (var kvp in roomsByZone)
         {
             var zone = kvp.Key;
@@ -30,54 +47,30 @@ public class LootManager : MonoBehaviour
                 (float)zoneRooms.Count / rooms.Count * totalLootCount
             );
 
+            // Предметы этой зоны
             var zoneItems = allItems
                 .Where(i => ConvertZone(i, zone))
                 .ToList();
 
+            if (zoneItems.Count == 0)
+                continue;
+
+            // Генерим пул (с минимумами и весами)
             var zoneLoot = GenerateZoneLoot(zoneItems, zoneLootCount);
-            globalPool.AddRange(zoneLoot);
-        }
 
-        // 2. Перемешиваем пул
-        globalPool = globalPool.OrderBy(x => Random.value).ToList();
+            // Берём спауны этой зоны
+            if (!zoneSpawnPoints.ContainsKey(zone))
+                continue;
 
-        // 3. Распределение по комнатам
-        int poolIndex = 0;
-
-        foreach (var room in rooms)
-        {
-            int spawnCount = GetRoomLootCount(room);
-
-            var holder = room.RoomObject.GetComponent<RoomDataHolder>();
-
-            var spawnPoints = holder.LootSpawnPoints
+            var spawnPoints = zoneSpawnPoints[zone]
                 .OrderBy(x => Random.value)
                 .ToList();
 
-            spawnCount = Mathf.Min(spawnCount, spawnPoints.Count);
-
-            // ВАЖНО: фильтруем предметы ПОД КОМНАТУ
-            var roomItems = allItems
-                .Where(i => ConvertZone(i, room.ZoneType))
-                .ToList();
-
-            // если вдруг ничего не найдено — fallback
-            if (roomItems.Count == 0)
-            {
-                roomItems = allItems
-                    .Where(i => i.zones.Contains(LootZone.Any))
-                    .ToList();
-            }
-
-            // локальные счётчики (чтобы веса работали в рамках комнаты)
-            Dictionary<ItemData, int> localCounts = roomItems.ToDictionary(i => i, i => 0);
+            int spawnCount = Mathf.Min(zoneLoot.Count, spawnPoints.Count);
 
             for (int i = 0; i < spawnCount; i++)
             {
-                var item = GetWeightedRandom(roomItems, localCounts);
-
-                localCounts[item]++;
-
+                var item = zoneLoot[i];
                 var point = spawnPoints[i];
 
                 if (item.prefab == null)
@@ -87,8 +80,13 @@ public class LootManager : MonoBehaviour
                 }
 
                 Instantiate(item.prefab, point.position, Quaternion.identity);
+                totalSpawned++;
             }
+
+            Debug.Log($"[{zone}] заспавнено: {spawnCount}");
         }
+
+        Debug.Log($"Всего заспавнено лута: {totalSpawned} / {totalLootCount}");
     }
 
     private bool ConvertZone(ItemData item, RoomZoneType zone)
@@ -107,19 +105,6 @@ public class LootManager : MonoBehaviour
         return false;
     }
 
-    private int GetRoomLootCount(RoomData room)
-    {
-        int baseCount = Mathf.RoundToInt(lootPerRoom);
-
-        float densityModifier = 1f + (room.LootDensity * 0.3f);
-
-        return Mathf.Clamp(
-            Mathf.RoundToInt(baseCount * densityModifier),
-            0,
-            room.PrefabSource.LootSpawnPoints.Count
-        );
-    }
-
     private List<ItemData> GenerateZoneLoot(List<ItemData> items, int targetCount)
     {
         List<ItemData> pool = new List<ItemData>();
@@ -136,7 +121,7 @@ public class LootManager : MonoBehaviour
             }
         }
 
-        // Добивка
+        // Добивка весами
         while (pool.Count < targetCount)
         {
             var item = GetWeightedRandom(items, counts);

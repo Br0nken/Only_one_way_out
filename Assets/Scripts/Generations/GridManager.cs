@@ -221,4 +221,72 @@ public static class GridManager
             (list[i], list[randomIndex]) = (list[randomIndex], list[i]);
         }
     }
+
+    public static void DebugAllConnections()
+    {
+        Debug.Log($"=== ВСЕ СОЕДИНЕНИЯ ({TileConnections.Count}) ===");
+        foreach (var conn in TileConnections)
+        {
+            Debug.Log($"  {conn.Item1} <-> {conn.Item2}");
+        }
+    }
+
+    public static HashSet<(Vector2Int, Vector2Int)> TileConnections = new HashSet<(Vector2Int, Vector2Int)>();
+
+    // Регистрация прохода
+    public static void RegisterTileConnection(Vector2Int a, Vector2Int b)
+    {
+        // Нормализуем порядок
+        if (a.GetHashCode() > b.GetHashCode())
+        {
+            TileConnections.Add((b, a));
+        }
+        else
+        {
+            TileConnections.Add((a, b));
+        }
+    }
+
+    // Проверка прохода
+    public static bool HasTileConnection(Vector2Int a, Vector2Int b)
+    {
+        if (a.GetHashCode() > b.GetHashCode())
+        {
+            return TileConnections.Contains((b, a));
+        }
+        else
+        {
+            return TileConnections.Contains((a, b));
+        }
+    }
+
+    // Регистрация всех связей внутри комнаты
+    public static void RegisterRoomConnections(RoomData room)
+    {
+        // Получаем все мировые тайлы комнаты
+        List<Vector2Int> worldTiles = new List<Vector2Int>();
+        foreach (var localTile in room.OccupiedTiles)
+        {
+            worldTiles.Add(room.WorldPosition + localTile);
+        }
+
+        // Для каждого тайла проверяем соседей внутри комнаты
+        foreach (var tile in worldTiles)
+        {
+            Vector2Int[] neighbours = {
+                new Vector2Int(tile.x + 1, tile.y),
+                new Vector2Int(tile.x - 1, tile.y),
+                new Vector2Int(tile.x, tile.y + 1),
+                new Vector2Int(tile.x, tile.y - 1)
+            };
+
+            foreach (var neighbour in neighbours)
+            {
+                if (worldTiles.Contains(neighbour))
+                {
+                    RegisterTileConnection(tile, neighbour);
+                }
+            }
+        }
+    }
 }

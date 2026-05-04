@@ -588,6 +588,27 @@ public class CorridorConnector : MonoBehaviour
             RoomData roomA = roomPair.Item1;
             RoomData roomB = roomPair.Item2;
 
+            // РЕГИСТРИРУЕМ СВЯЗИ МЕЖДУ ТАЙЛАМИ КОРИДОРА
+            for (int i = 0; i < corridor.Path.Count - 1; i++)
+            {
+                GridManager.RegisterTileConnection(corridor.Path[i], corridor.Path[i + 1]);
+            }
+
+            // РЕГИСТРИРУЕМ СВЯЗЬ МЕЖДУ КОМНАТОЙ И КОРИДОРОМ
+            // Нужно получить первый тайл коридора и тайл выхода из комнаты
+            if (corridor.Path.Count > 0)
+            {
+                // Получаем выходы комнат
+                var exitA = GetExitTileForRoom(roomA, corridor);
+                var exitB = GetExitTileForRoom(roomB, corridor);
+
+                if (exitA != default)
+                    GridManager.RegisterTileConnection(exitA, corridor.Path[0]);
+
+                if (exitB != default && corridor.Path.Count > 0)
+                    GridManager.RegisterTileConnection(exitB, corridor.Path[corridor.Path.Count - 1]);
+            }
+
             for (int i = 0; i < corridor.Path.Count; i++)
             {
                 GameObject prefab = GetCorridorPrefabByZone(
@@ -915,5 +936,25 @@ public class CorridorConnector : MonoBehaviour
             });
         }
         return clone;
+    }
+
+    private Vector2Int GetExitTileForRoom(RoomData room, CorridorData corridor)
+    {
+        foreach (var conn in room.Connections)
+        {
+            if (conn.IsUsed)
+            {
+                Vector2Int exitTile = room.WorldPosition + conn.LocalPosition;
+                // Проверяем, является ли этот тайл соседним с коридором
+                foreach (var corridorTile in corridor.Path)
+                {
+                    if (Mathf.Abs(exitTile.x - corridorTile.x) + Mathf.Abs(exitTile.y - corridorTile.y) == 1)
+                    {
+                        return exitTile;
+                    }
+                }
+            }
+        }
+        return default;
     }
 }

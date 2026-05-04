@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UnityEditor.EditorTools;
 using UnityEngine;
 
 public class LevelGeneratorCoordinator : MonoBehaviour
@@ -25,10 +24,15 @@ public class LevelGeneratorCoordinator : MonoBehaviour
     public int SubZoneBranchLength = 2;
 
     public LootManager lootManager;
-
-    // Результаты генерации
     public List<RoomData> GeneratedRooms { get; private set; }
     public List<CorridorData> GeneratedCorridors { get; private set; }
+
+    public static LevelGeneratorCoordinator Instance;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     void Start()
     {
@@ -38,6 +42,18 @@ public class LevelGeneratorCoordinator : MonoBehaviour
     public void GenerateCompleteLevel()
     {
         if (corridorConnector == null) corridorConnector = GetComponent<CorridorConnector>();
+
+        if (MonsterPathfinder.Instance != null)
+        {
+            MonsterPathfinder.Instance.ClearCache();
+        }
+
+        if (RoomGraph.Instance != null)
+        {
+            RoomGraph.Instance.Clear();
+        }
+
+        GridManager.ClearGrid();
 
         while (true)
         {
@@ -83,6 +99,15 @@ public class LevelGeneratorCoordinator : MonoBehaviour
 
         lootManager.GenerateLoot(GeneratedRooms);
 
+        RegisterRoomsToDayNight();
+
+        RoomGraph.Instance.BuildGraph(GeneratedRooms, roomPlacer.roomPairsToConnect);
+
+        if (MonsterManager.Instance != null)
+        {
+            MonsterManager.Instance.SetGeneratedRooms(GeneratedRooms);
+        }
+
         // 6. Отладка
         if (debugGizmos != null)
         {
@@ -111,6 +136,25 @@ public class LevelGeneratorCoordinator : MonoBehaviour
                 RoomVisibilityManager.Instance.RegisterRoom(roomObj);
             }
         }
+    }
+
+    private void RegisterRoomsToDayNight()
+    {
+        List<RoomDataHolder> holders = new List<RoomDataHolder>();
+
+        foreach (var room in GeneratedRooms)
+        {
+            if (room.RoomObject != null)
+            {
+                var holder = room.RoomObject.GetComponent<RoomDataHolder>();
+                if (holder != null)
+                {
+                    holders.Add(holder);
+                }
+            }
+        }
+
+        DayNightCycle.Instance.RegisterRooms(holders);
     }
 
     public void Regenerate()

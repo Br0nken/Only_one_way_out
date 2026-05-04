@@ -7,6 +7,8 @@ TagManager:
   - Wall
   - Obstacle
   - Room
+  - Enemy
+  - Monster
   layers:
   - Default
   - TransparentFX

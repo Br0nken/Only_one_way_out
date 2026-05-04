@@ -1,10 +1,50 @@
+using System.Collections;
 using UnityEngine;
 
-public class Trap : PickableObject
+public class Trap : MonoBehaviour
 {
-    [SerializeField] float _damage = 20f;
+    [SerializeField] float _stunDuration;
 
-    private void OnTriggerEnter2D(Collider2D other)
+    [SerializeField] float _damage;
+
+    [SerializeField] float _timer;
+
+    [Header("Audio")]
+    [SerializeField] AudioSource _audioSource;
+    [SerializeField] AudioClip _stepSound;
+
+    private void Start()
     {
+        StartCoroutine(LifeRoutine());
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Monster"))
+        {
+            _audioSource?.PlayOneShot(_stepSound);
+            IStunnable stunnable = collision.GetComponent<IStunnable>();
+            if (stunnable != null)
+            {
+                stunnable.Stun(_stunDuration);
+            }
+        }
+
+        if (collision.CompareTag("Player"))
+        {
+            PlayerManager player = collision.gameObject.GetComponent<PlayerManager>();
+            if (player != null)
+            {
+                player.playerHealth.TakeDamage(_damage);
+                _audioSource?.PlayOneShot(_stepSound);
+            }
+        }
+    }
+
+    public IEnumerator LifeRoutine()
+    {
+        yield return new WaitForSeconds(_timer);
+
+        Destroy(gameObject);
     }
 }

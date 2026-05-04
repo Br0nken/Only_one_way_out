@@ -7,8 +7,8 @@ public class RoomVisibilityManager : MonoBehaviour
 
     public List<GameObject> allRooms = new List<GameObject>();
     private Transform player;
-    private float activationRadius = 20f;
-    private float checkInterval = 0.5f;
+    private float activationRadius = 30f;
+    private float checkInterval = 1f;
     private float lastCheckTime;
 
     void Awake()

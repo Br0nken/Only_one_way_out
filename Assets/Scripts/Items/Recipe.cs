@@ -14,5 +14,6 @@ public enum WorkstationType
 {
     Workbench,
     MedicalTable,
+    ElectricalTable,
     Any
 }

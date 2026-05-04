@@ -6,18 +6,29 @@ using UnityEngine;
 public class Workstation : MonoBehaviour, IInteractable
 {
     [SerializeField] protected WorkstationType workstationType;
+
+    [Header("Uses")]
     [SerializeField] int _maxUses = 3;
     [SerializeField] int _currentUses;
 
-    [Header("Звуки")]
+    [Header("Visual")]
+    [SerializeField] private SpriteRenderer _spriteRenderer;
+    [SerializeField] private Sprite _brokenSprite;
+
+    [Header("Audio")]
     [SerializeField] AudioSource _audioSource;
     [SerializeField] AudioClip _craftSound;
     [SerializeField] AudioClip _breakSound;
 
     private List<Recipe> _cachedRecipes;
+
     public IReadOnlyList<Recipe> AvailableRecipes => _cachedRecipes;
 
-    public string InteractionText => _currentUses > 0 ? "Крафтить [E]" : "Сломан";
+    public int GetCurrentUses() => _currentUses;
+    public int GetMaxUses() => _maxUses;
+
+    public string InteractionText =>
+        _currentUses > 0 ? "Крафтить [F]" : "";
 
     void Start()
     {
@@ -29,23 +40,29 @@ public class Workstation : MonoBehaviour, IInteractable
     private void LoadRecipes()
     {
         Recipe[] allRecipes = Resources.LoadAll<Recipe>("Recipes");
+
         _cachedRecipes = allRecipes
             .Where(r => r.workstationType == workstationType ||
-                       r.workstationType == WorkstationType.Any)
+                        r.workstationType == WorkstationType.Any)
             .ToList();
     }
 
-    public bool CanInteract(PlayerManager player) => _currentUses > 0;
+    public bool CanInteract(PlayerManager player)
+    {
+        return _currentUses > 0;
+    }
 
     public void Interact(PlayerManager player)
     {
+        if (_currentUses <= 0) return;
+
         LoadRecipes();
         CraftingUI.Instance.ShowCraftingMenu(this, player);
     }
 
     public bool CanCraft(Recipe recipe, Inventory inventory)
     {
-        if (_currentUses == 0) return false;
+        if (_currentUses <= 0) return false;
         return inventory.CanAffordRecipe(recipe);
     }
 
@@ -53,9 +70,9 @@ public class Workstation : MonoBehaviour, IInteractable
     {
         if (!CanCraft(recipe, player.inventory)) return;
 
-        foreach (var requiredItem in recipe.requiredItems)
+        foreach (var req in recipe.requiredItems)
         {
-            player.inventory.RemoveItems(requiredItem.itemData, requiredItem.requiredCount);
+            player.inventory.RemoveItems(req.itemData, req.requiredCount);
         }
 
         for (int i = 0; i < recipe.resultCount; i++)
@@ -73,21 +90,27 @@ public class Workstation : MonoBehaviour, IInteractable
             }
         }
 
-        _audioSource.clip = _craftSound;
-        _audioSource.Play();
+        _audioSource?.PlayOneShot(_craftSound);
 
         _currentUses--;
 
-        if (_currentUses == 0)
+        if (_currentUses <= 0)
         {
-            StartCoroutine(PlayBreakSoundAfterDelay());
+            OnBroken();
         }
     }
 
-    private IEnumerator PlayBreakSoundAfterDelay()
+    private void OnBroken()
     {
-        yield return new WaitForSeconds(_craftSound.length);
-        _audioSource.clip = _breakSound;
-        _audioSource.Play();
+        if (_spriteRenderer != null && _brokenSprite != null)
+            _spriteRenderer.sprite = _brokenSprite;
+
+        if (_breakSound != null)
+            _audioSource.PlayOneShot(_breakSound);
+    }
+
+    public int GetUses()
+    {
+        return _currentUses;
     }
 }

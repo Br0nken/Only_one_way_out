@@ -60,13 +60,26 @@ public class InventoryUI : MonoBehaviour
                 var countText = _slotsParent.GetChild(i).Find("Count").GetComponent<TMP_Text>();
                 countText.text = _inventory.Slots[i].CurrentStack > 1 ?
                     _inventory.Slots[i].CurrentStack.ToString() : "";
+
+                var countBG = _slotsParent.GetChild(i).Find("Panel").GetComponent<Image>();
+                if (_inventory.Slots[i].CurrentStack > 1)
+                {
+                    countBG.enabled = true;
+                }
+                else
+                {
+                    countBG.enabled = false;
+                }
             }
             else
             {
                 _slotIcons[i].sprite = _placeholderIcon;
                 _slotIcons[i].enabled = true;
 
+                _slotsParent.GetChild(i).Find("Panel").GetComponent<Image>().enabled = false;
+
                 _slotsParent.GetChild(i).Find("Count").GetComponent<TMP_Text>().text = "";
+                _slotsParent.GetChild(i).Find("Panel").GetComponent<Image>().enabled = false;
             }
 
             _slotImages[i].sprite = (_playerManager.playerInteractor.CurrentSlot == i)

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem.EnhancedTouch;
 using UnityEngine.Rendering.Universal;
 
 public class Flashlight : MonoBehaviour
@@ -24,6 +25,13 @@ public class Flashlight : MonoBehaviour
 
     PlayerManager _playerManager;
 
+    [SerializeField] GameObject torch;
+
+    bool torchActive;
+
+    [SerializeField] GameObject hand;
+    [SerializeField] GameObject body;
+
     private void Start()
     {
         _currentBattery = _maxBattery;
@@ -33,6 +41,7 @@ public class Flashlight : MonoBehaviour
 
     private void Update()
     {
+        if (_playerManager.playerInteractor.IsInteractingNow) return;
         RotateTowardsMouse();
 
         if (_isOn)
@@ -47,13 +56,29 @@ public class Flashlight : MonoBehaviour
             }
         }
 
-        if (Input.GetMouseButtonDown(1) && _currentBattery > 0)
+        if (Input.GetMouseButtonDown(1) && _currentBattery > 0 && !torchActive)
         {
             Toggle(!_isOn);
         }
     }
 
-    private void RotateTowardsMouse()
+    public void UseTorch(bool isActive)
+    {
+        if (isActive && _flashLight.enabled == true)
+        {
+            Toggle(!isActive);
+        }
+        body.SetActive(!isActive);
+        hand.SetActive(!isActive);
+        torch.SetActive(isActive);
+        torchActive = isActive;
+        if (!isActive)
+        {
+            _playerManager.playerUI.UpdateUIBattery();
+        }
+    }
+
+    void RotateTowardsMouse()
     {
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Vector2 direction = (mousePos - transform.position).normalized;

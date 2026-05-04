@@ -18,7 +18,7 @@ MonoBehaviour:
   maxStackSize: 4
   zones: 00000000
   baseWeight: 10
-  minCount: 5
+  minCount: 10
   maxCount: 999
   value: 10
   prefab: {fileID: 2610664303137330210, guid: 5a83f9c4bee00f044b50ca8009bbb0d7, type: 3}
