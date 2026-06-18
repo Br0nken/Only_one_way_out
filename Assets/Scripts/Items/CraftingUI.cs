@@ -24,19 +24,6 @@ public class CraftingUI : MonoBehaviour
         craftingPanel.SetActive(false);
     }
 
-    public void ShowCraftingMenu(Workstation workstation, PlayerManager player)
-    {
-        currentWorkstation = workstation;
-        currentPlayer = player;
-
-        craftingPanel.SetActive(true);
-
-        player.playerUI.HideUIBars();
-
-        RefreshUI();
-        UpdateUsesInternal();
-    }
-
     public void RefreshUI()
     {
         foreach (Transform child in recipesContainer)
@@ -89,16 +76,39 @@ public class CraftingUI : MonoBehaviour
     public void HideCraftingMenu()
     {
         craftingPanel.SetActive(false);
+
         if (usesText != null)
             usesText.text = "";
     }
 
+    private bool wasPausedBefore;
+
+    public void ShowCraftingMenu(Workstation workstation, PlayerManager player)
+    {
+        currentWorkstation = workstation;
+        currentPlayer = player;
+
+        craftingPanel.SetActive(true);
+
+        // Запоминаем была ли пауза
+        wasPausedBefore = PauseManager.Instance != null && PauseManager.Instance.IsPaused;
+
+        player.playerUI.HideUIBars();
+
+        RefreshUI();
+        UpdateUsesInternal();
+    }
+
     private void Update()
     {
-        if (craftingPanel.activeInHierarchy && Input.GetKeyDown(KeyCode.Escape))
+        if (!craftingPanel.activeInHierarchy) return;
+
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
             HideCraftingMenu();
             currentPlayer.playerUI.ShowUIBars();
+            GameManager.Instance.ignoreNextEscape = true;
+            GameManager.Instance.Resume();
         }
     }
 }

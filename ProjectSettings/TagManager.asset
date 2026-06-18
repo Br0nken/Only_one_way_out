@@ -9,6 +9,7 @@ TagManager:
   - Room
   - Enemy
   - Monster
+  - Trap
   layers:
   - Default
   - TransparentFX
@@ -28,7 +29,7 @@ TagManager:
   - FOV_Player7
   - FOV_Player8
   - FOV_Player9
-  - 
+  - Minimap
   - 
   - 
   - 
@@ -48,3 +49,4 @@ TagManager:
     locked: 0
   m_RenderingLayers:
   - Default
+  m_MigratedRenderPipelines: []

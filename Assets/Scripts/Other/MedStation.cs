@@ -20,6 +20,7 @@ public class MedStation : MonoBehaviour, IInteractable
 
     public void Interact(PlayerManager player)
     {
+        if (alreadyUsed) return;
         player.playerHealth.Heal(_healAmount);
         _audioSource?.PlayOneShot(_healSound);
         alreadyUsed = true;

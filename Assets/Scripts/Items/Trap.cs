@@ -1,12 +1,11 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Trap : MonoBehaviour
 {
     [SerializeField] float _stunDuration;
-
     [SerializeField] float _damage;
-
     [SerializeField] float _timer;
 
     [Header("Audio")]
@@ -20,6 +19,10 @@ public class Trap : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        // Игнорируем если коллайдер триггерный (тело)
+        if (collision.isTrigger)
+            return;
+
         if (collision.CompareTag("Monster"))
         {
             _audioSource?.PlayOneShot(_stepSound);
@@ -44,7 +47,6 @@ public class Trap : MonoBehaviour
     public IEnumerator LifeRoutine()
     {
         yield return new WaitForSeconds(_timer);
-
         Destroy(gameObject);
     }
 }

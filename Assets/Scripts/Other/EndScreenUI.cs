@@ -1,3 +1,4 @@
+// EndScreenUI.cs
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -7,31 +8,54 @@ public class EndScreenUI : MonoBehaviour
     [SerializeField] TMP_Text titleText;
     [SerializeField] Button primaryButton;
     [SerializeField] Button secondaryButton;
-    [SerializeField] GameObject bars;
 
-    public void Setup(bool success)
+    public void Setup(bool success, bool isTutorial = false)
     {
         if (success)
         {
-            titleText.text = "ÊÂÎÒÀ ÂÛÏÎËÍÅÍÀ";
-
-            primaryButton.GetComponentInChildren<TMP_Text>().text = "Ïğîäîëæèòü";
-            primaryButton.onClick.RemoveAllListeners();
-            primaryButton.onClick.AddListener(() =>
+            if (isTutorial)
             {
-                GameManager.Instance.Restart();
-            });
+                titleText.text = "ÎÁÓ×ÅÍÈÅ ÏĞÎÉÄÅÍÎ";
+                primaryButton.GetComponentInChildren<TMP_Text>().text = "Èãğàòü";
+                primaryButton.onClick.RemoveAllListeners();
+                primaryButton.onClick.AddListener(() =>
+                {
+                    GameManager.Instance.StartNewGame();
+                });
+            }
+            else
+            {
+                titleText.text = "ÊÂÎÒÀ ÂÛÏÎËÍÅÍÀ";
+                primaryButton.GetComponentInChildren<TMP_Text>().text = "Ïğîäîëæèòü";
+                primaryButton.onClick.RemoveAllListeners();
+                primaryButton.onClick.AddListener(() =>
+                {
+                    GameManager.Instance.Restart();
+                });
+            }
         }
         else
         {
-            titleText.text = "ÈÃĞÀ ÎÊÎÍ×ÅÍÀ";
-
-            primaryButton.GetComponentInChildren<TMP_Text>().text = "Íîâàÿ èãğà";
-            primaryButton.onClick.RemoveAllListeners();
-            primaryButton.onClick.AddListener(() =>
+            if (isTutorial)
             {
-                GameManager.Instance.Restart();
-            });
+                titleText.text = "ÂÛ ÏÎÃÈÁËÈ";
+                primaryButton.GetComponentInChildren<TMP_Text>().text = "Çàíîâî";
+                primaryButton.onClick.RemoveAllListeners();
+                primaryButton.onClick.AddListener(() =>
+                {
+                    GameManager.Instance.RestartTutorial();
+                });
+            }
+            else
+            {
+                titleText.text = "ÈÃĞÀ ÎÊÎÍ×ÅÍÀ";
+                primaryButton.GetComponentInChildren<TMP_Text>().text = "Íîâàÿ èãğà";
+                primaryButton.onClick.RemoveAllListeners();
+                primaryButton.onClick.AddListener(() =>
+                {
+                    GameManager.Instance.Restart();
+                });
+            }
         }
 
         secondaryButton.GetComponentInChildren<TMP_Text>().text = "Â ìåíş";

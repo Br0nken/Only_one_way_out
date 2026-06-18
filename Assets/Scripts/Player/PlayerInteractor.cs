@@ -1,10 +1,9 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerInteractor : MonoBehaviour
 {
     [SerializeField] float _interactDistance = 1.5f;
+
     int _currentSlot = 0;
     public int CurrentSlot => _currentSlot;
 
@@ -19,6 +18,21 @@ public class PlayerInteractor : MonoBehaviour
         _playerManager = GetComponent<PlayerManager>();
     }
 
+    private bool IsBlocked()
+    {
+        return IsInteractingNow || GameManager.Instance.InputLocked;
+    }
+
+    private void Update()
+    {
+        if (IsBlocked()) return;
+
+        HandlePickUp();
+        HandleInventoryInput();
+        HandleInteraction();
+        UpdateInteractionHint();
+    }
+
     private void UpdateInteractionHint()
     {
         var interactable = FindClosestInteractable<IInteractable>();
@@ -26,7 +40,6 @@ public class PlayerInteractor : MonoBehaviour
         var pickable = FindClosestInteractable<IPickable>();
 
         string hint = "";
-
         bool hasSomething = false;
 
         if (pickable != null)
@@ -35,30 +48,15 @@ public class PlayerInteractor : MonoBehaviour
             hint += "подобрать [E]\n";
         }
 
-        if (useable != null)
+        if (interactable != null)
+        {
+            hasSomething = true;
+            hint += interactable.InteractionText;
+        }
+        else if (useable != null)
         {
             hasSomething = true;
             hint += "использовать [F]\n";
-        }
-
-        if (interactable != null)
-        {
-            if (interactable is QuotaPit pit)
-            {
-                if (!pit.CanInteract(_playerManager))
-                {
-                    InteractionHintUI.Instance.Hide();
-                    return;
-                }
-
-                hasSomething = true;
-                hint += interactable.InteractionText;
-            }
-            else
-            {
-                hasSomething = true;
-                hint += interactable.InteractionText;
-            }
         }
 
         if (hasSomething)
@@ -66,36 +64,28 @@ public class PlayerInteractor : MonoBehaviour
         else
             InteractionHintUI.Instance.Hide();
     }
-    private void Update()
-    {
-        if (IsInteractingNow) return;
-        HandlePickUp();
-        HandleInventoryInput();
-        HandleInteraction();
-        UpdateInteractionHint();
-    }
 
     private T FindClosestInteractable<T>() where T : class
     {
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, _interactDistance);
         if (hits.Length == 0) return null;
 
-        T closestInteractable = null;
-        float closestDistance = float.MaxValue;
+        T closest = null;
+        float closestDist = float.MaxValue;
 
-        foreach (var collider in hits)
+        foreach (var c in hits)
         {
-            if (!collider.TryGetComponent<T>(out var interactable)) continue;
+            if (!c.TryGetComponent<T>(out var obj)) continue;
 
-            float distance = Vector2.Distance(transform.position, collider.transform.position);
-            if (distance < closestDistance)
+            float dist = Vector2.Distance(transform.position, c.transform.position);
+            if (dist < closestDist)
             {
-                closestDistance = distance;
-                closestInteractable = interactable;
+                closestDist = dist;
+                closest = obj;
             }
         }
 
-        return closestInteractable;
+        return closest;
     }
 
     private void HandleInteraction()
@@ -105,30 +95,10 @@ public class PlayerInteractor : MonoBehaviour
         var interactable = FindClosestInteractable<IInteractable>();
         var useable = FindClosestInteractable<IUseable>();
 
-        if (interactable != null && useable != null)
-        {
-            float interactableDist = Vector2.Distance(transform.position,
-                (interactable as MonoBehaviour).transform.position);
-            float useableDist = Vector2.Distance(transform.position,
-                (useable as MonoBehaviour).transform.position);
-
-            if (useableDist < interactableDist * 0.7f)
-            {
-                useable.Use(_playerManager);
-            }
-            else
-            {
-                interactable.Interact(_playerManager);
-            }
-        }
-        else if (interactable != null)
-        {
+        if (interactable != null)
             interactable.Interact(_playerManager);
-        }
         else if (useable != null)
-        {
             useable.Use(_playerManager);
-        }
     }
 
     private void HandlePickUp()
@@ -136,21 +106,36 @@ public class PlayerInteractor : MonoBehaviour
         if (!Input.GetKeyDown(KeyCode.E)) return;
 
         var pickable = FindClosestInteractable<IPickable>();
+
         if (pickable != null)
         {
             if (_playerManager.inventory.TryAdd(pickable, _currentSlot))
             {
                 pickable.OnPickup(_playerManager);
-                AudioSource _audioSourse = _playerManager.audioSource;
-                _audioSourse.clip = _pickUp;
-                _audioSourse.Play();
+
+                AudioSource a = _playerManager.audioSource;
+                a.clip = _pickUp;
+                a.Play();
             }
         }
     }
 
     private void HandleInventoryInput()
     {
-        for (int i = 0; i < 5; i++)
+        float scroll = Input.GetAxis("Mouse ScrollWheel");
+        if (scroll > 0f)
+        {
+            _currentSlot = (_currentSlot + 1) % _playerManager.inventory.MaxSlots;
+            _playerManager.inventoryUI.UpdateUI();
+        }
+        else if (scroll < 0f)
+        {
+            _currentSlot--;
+            if (_currentSlot < 0) _currentSlot = _playerManager.inventory.MaxSlots - 1;
+            _playerManager.inventoryUI.UpdateUI();
+        }
+
+        for (int i = 0; i < 7; i++)
         {
             if (Input.GetKeyDown(KeyCode.Alpha1 + i))
             {
@@ -162,17 +147,13 @@ public class PlayerInteractor : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             if (_currentSlot < _playerManager.inventory.Slots.Count)
-            {
                 _playerManager.inventory.UseItem(_currentSlot);
-            }
         }
 
         if (Input.GetKeyDown(KeyCode.G))
         {
             if (_currentSlot < _playerManager.inventory.Slots.Count)
-            {
                 _playerManager.inventory.Remove(_currentSlot);
-            }
         }
     }
 }

@@ -105,5 +105,6 @@ public class Flashlight : MonoBehaviour
     public void Recharge(float rechargePerBattery)
     {
         _currentBattery = Mathf.Min(_maxBattery, _currentBattery + rechargePerBattery);
+        _playerManager.playerUI.UpdateUIBattery();
     }
 }

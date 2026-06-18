@@ -3,7 +3,7 @@ using System.Collections;
 
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
-    float _playerHealthPoints = 30f;
+    float _playerHealthPoints = 100f;
     public float PlayerHealthPoints => _playerHealthPoints;
 
     [SerializeField] float _maxHealthPoints;

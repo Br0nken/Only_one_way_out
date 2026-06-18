@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: "\u0421\u043F\u0438\u0440\u0442"
   icon: {fileID: 21300000, guid: 7e2a794db64fb7a4991832815701348a, type: 3}
-  isStackable: 0
-  maxStackSize: 1
+  isStackable: 1
+  maxStackSize: 2
   zones: 01000000
+  zoneOverrides: []
   baseWeight: 10
   minCount: 2
   maxCount: 999
-  value: 10
+  value: 8
   prefab: {fileID: 2610664303137330210, guid: 9207dad7e359ebd46b8c4ce65a8541f3, type: 3}

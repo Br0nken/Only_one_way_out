@@ -15,10 +15,18 @@ public class MonsterPathfinder : MonoBehaviour
         Instance = this;
     }
 
+    public void ClearCache()
+    {
+        nodeCache.Clear();
+        Debug.Log("[Pathfinder] Кэш очищен");
+    }
+
     public bool IsTileWalkable(Vector2Int gridPos)
     {
-        return GridManager.RoomTiles.Contains(gridPos) ||
-               GridManager.CorridorTiles.Contains(gridPos);
+        bool isWalkable = GridManager.RoomTiles.Contains(gridPos) ||
+                         GridManager.CorridorTiles.Contains(gridPos);
+
+        return isWalkable;
     }
 
     public List<Vector2Int> FindPath(Vector2Int start, Vector2Int target)
@@ -26,8 +34,17 @@ public class MonsterPathfinder : MonoBehaviour
         if (start == target)
             return new List<Vector2Int>();
 
-        if (!IsTileWalkable(start) || !IsTileWalkable(target))
+        if (!IsTileWalkable(start))
+        {
+            Debug.LogWarning($"[Pathfinder] Старт {start} не проходим! В комнате: {GridManager.RoomTiles.Contains(start)}, В коридоре: {GridManager.CorridorTiles.Contains(start)}");
             return null;
+        }
+
+        if (!IsTileWalkable(target))
+        {
+            Debug.LogWarning($"[Pathfinder] Цель {target} не проходима! В комнате: {GridManager.RoomTiles.Contains(target)}, В коридоре: {GridManager.CorridorTiles.Contains(target)}");
+            return null;
+        }
 
         PathNode startNode = GetOrCreateNode(start);
         PathNode targetNode = GetOrCreateNode(target);
@@ -36,7 +53,7 @@ public class MonsterPathfinder : MonoBehaviour
         startNode.HCost = GetDistance(start, target);
         startNode.Parent = null;
 
-        Heap<PathNode> openSet = new Heap<PathNode>(1000);
+        Heap<PathNode> openSet = new Heap<PathNode>(2000);
         HashSet<PathNode> closedSet = new HashSet<PathNode>();
 
         openSet.Add(startNode);
@@ -50,23 +67,32 @@ public class MonsterPathfinder : MonoBehaviour
             {
                 List<Vector2Int> path = RetracePath(startNode, targetNode);
 
-                // ПРОВЕРКА СОЕДИНЕНИЙ
-                for (int i = 0; i < path.Count - 1; i++)
-                {
-                    if (!GridManager.HasTileConnection(path[i], path[i + 1]))
-                    {
-                        Debug.LogError($"НЕТ СОЕДИНЕНИЯ: {path[i]} -> {path[i + 1]}");
-                        return null;
-                    }
-                }
+                // Валидация пути
+                path = ValidatePath(path, start, target);
 
-                return path;
+                if (path != null && path.Count > 0)
+                {
+                    Debug.Log($"[Pathfinder] Путь найден! Шагов: {path.Count}");
+                    return path;
+                }
+                else
+                {
+                    Debug.LogWarning($"[Pathfinder] Путь не прошёл валидацию!");
+                    return null;
+                }
             }
 
             foreach (Vector2Int neighbourPos in GetNeighbours(current.GridPosition))
             {
                 if (!IsTileWalkable(neighbourPos))
                     continue;
+
+                // Проверяем что между тайлами есть зарегистрированное соединение
+                // Это гарантирует что путь идёт только через двери/коридоры, а не через стены
+                if (!GridManager.HasTileConnection(current.GridPosition, neighbourPos))
+                {
+                    continue;
+                }
 
                 PathNode neighbour = GetOrCreateNode(neighbourPos);
 
@@ -89,6 +115,7 @@ public class MonsterPathfinder : MonoBehaviour
             }
         }
 
+        Debug.LogWarning($"[Pathfinder] Путь не найден от {start} до {target}");
         return null;
     }
 
@@ -97,29 +124,58 @@ public class MonsterPathfinder : MonoBehaviour
         List<Vector2Int> path = new List<Vector2Int>();
         PathNode current = end;
 
-        while (current != start)
+        while (current != start && current != null)
         {
             path.Add(current.GridPosition);
             current = current.Parent;
         }
 
-        path.Reverse();
-
-        // ВАЖНО: Проверяем каждый переход в пути
-        for (int i = 0; i < path.Count - 1; i++)
+        if (current == null)
         {
-            Vector2Int from = path[i];
-            Vector2Int to = path[i + 1];
-
-            // Если между тайлами нет соединения - путь невалидный
-            if (!GridManager.HasTileConnection(from, to))
-            {
-                Debug.LogError($"НЕВАЛИДНЫЙ ПЕРЕХОД: {from} -> {to} нет соединения!");
-                return null;
-            }
+            Debug.LogError("[Pathfinder] Ошибка при восстановлении пути: потеряна связь с началом");
+            return null;
         }
 
+        path.Reverse();
         return path;
+    }
+
+    private List<Vector2Int> ValidatePath(List<Vector2Int> path, Vector2Int start, Vector2Int target)
+    {
+        if (path == null || path.Count == 0)
+            return null;
+
+        // Проверяем что все соседние точки в пути соединены
+        List<Vector2Int> validPath = new List<Vector2Int>();
+        validPath.Add(start);
+
+        Vector2Int currentPos = start;
+
+        for (int i = 0; i < path.Count; i++)
+        {
+            Vector2Int nextPos = path[i];
+
+            // Проверяем что расстояние между точками = 1 (соседние)
+            int distance = Mathf.Abs(currentPos.x - nextPos.x) + Mathf.Abs(currentPos.y - nextPos.y);
+
+            if (distance != 1)
+            {
+                Debug.LogError($"[Pathfinder] Несоседние точки в пути: {currentPos} -> {nextPos}, дистанция: {distance}");
+                return null;
+            }
+
+            // Проверяем что между точками есть соединение
+            if (!GridManager.HasTileConnection(currentPos, nextPos))
+            {
+                Debug.LogError($"[Pathfinder] Нет соединения между {currentPos} и {nextPos}");
+                return null;
+            }
+
+            validPath.Add(nextPos);
+            currentPos = nextPos;
+        }
+
+        return validPath;
     }
 
     private PathNode GetOrCreateNode(Vector2Int pos)
@@ -134,31 +190,13 @@ public class MonsterPathfinder : MonoBehaviour
 
     private List<Vector2Int> GetNeighbours(Vector2Int pos)
     {
-        List<Vector2Int> neighbours = new List<Vector2Int>();
-
-        Vector2Int[] directions = {
-        new Vector2Int(1, 0),
-        new Vector2Int(-1, 0),
-        new Vector2Int(0, 1),
-        new Vector2Int(0, -1)
-    };
-
-        foreach (var dir in directions)
+        return new List<Vector2Int>
         {
-            Vector2Int neighbour = pos + dir;
-
-            // Проверяем что тайл проходим (комната или коридор)
-            if (!IsTileWalkable(neighbour))
-                continue;
-
-            // НОВОЕ: проверяем что есть соединение между тайлами
-            if (!GridManager.HasTileConnection(pos, neighbour))
-                continue;
-
-            neighbours.Add(neighbour);
-        }
-
-        return neighbours;
+            new Vector2Int(pos.x + 1, pos.y),
+            new Vector2Int(pos.x - 1, pos.y),
+            new Vector2Int(pos.x, pos.y + 1),
+            new Vector2Int(pos.x, pos.y - 1)
+        };
     }
 
     private float GetDistance(Vector2Int a, Vector2Int b)
@@ -179,9 +217,19 @@ public class MonsterPathfinder : MonoBehaviour
         return new Vector3(gridPos.x * TileSize, gridPos.y * TileSize, 0f);
     }
 
-    public void ClearCache()
+    void OnDrawGizmos()
     {
-        nodeCache.Clear();
+        // Визуализация зарегистрированных соединений
+        if (GridManager.TileConnections.Count > 0)
+        {
+            Gizmos.color = Color.green;
+            foreach (var conn in GridManager.TileConnections)
+            {
+                Vector3 from = GridToWorld(conn.Item1);
+                Vector3 to = GridToWorld(conn.Item2);
+                Gizmos.DrawLine(from, to);
+            }
+        }
     }
 }
 

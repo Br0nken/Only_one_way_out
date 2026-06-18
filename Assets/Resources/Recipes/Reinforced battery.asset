@@ -17,7 +17,7 @@ MonoBehaviour:
   - itemData: {fileID: 11400000, guid: 6e27270fe48d05d4a971e01505d6141b, type: 2}
     requiredCount: 1
   - itemData: {fileID: 11400000, guid: f9e0f7312e989ec4c8cb9ea4942d56c6, type: 2}
-    requiredCount: 2
+    requiredCount: 1
   resultPrefab: {fileID: 2610664303137330210, guid: 2c64741c426744d40bcf53b8082be350, type: 3}
   resultCount: 1
-  workstationType: 2
+  workstationType: 3

@@ -10,35 +10,32 @@ public class PlacedObject : PickableObject, IUseable
 
     public void Use(PlayerManager player)
     {
-        var movement = player.playerMovement;
+        // ѕолучаем позицию мыши в мире
+        Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        mouseWorldPos.z = 0f;
 
-        Vector2 dir = movement.LastMoveDirection;
+        // Ќаправление от игрока к мыши
+        Vector2 dir = (mouseWorldPos - player.transform.position).normalized;
 
-        if (dir == Vector2.zero)
-            dir = Vector2.down;
+        // ≈сли мышь слишком близко Ч используем последнее направление движени€
+        if (dir.magnitude < 0.1f)
+        {
+            dir = player.playerMovement.LastMoveDirection;
+            if (dir == Vector2.zero)
+                dir = Vector2.down;
+        }
 
+        // ќкругл€ем до 4 направлений
         Vector2 snappedDir = SnapTo4(dir);
 
-        Vector2 finalDir;
-
-        if (movement.IsMoving)
-        {
-            finalDir = -snappedDir;
-        }
-        else
-        {
-            finalDir = snappedDir;
-        }
-
-        Vector3 spawnPos = player.transform.position + (Vector3)(finalDir * placeDistance);
-
-        float angle = GetRotation(finalDir);
+        Vector3 spawnPos = player.transform.position + (Vector3)(snappedDir * placeDistance);
+        float angle = GetRotation(snappedDir);
 
         Instantiate(placedPrefab, spawnPos, Quaternion.Euler(0, 0, angle));
 
-        AudioSource _audioSourse = player.audioSource;
-        _audioSourse.clip = _placeSound;
-        _audioSourse.Play();
+        AudioSource audioSource = player.audioSource;
+        audioSource.clip = _placeSound;
+        audioSource.Play();
 
         Destroy(gameObject);
     }

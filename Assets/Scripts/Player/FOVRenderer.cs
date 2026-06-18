@@ -97,6 +97,17 @@ public class FOVSystem : MonoBehaviour
             filterMode = FilterMode.Bilinear,
             name = $"Light_Player{playerID}"
         };
+
+        ClearRenderTexture(_fovMaskTexture);
+        ClearRenderTexture(_noLightTexture);
+        ClearRenderTexture(_lightTexture);
+    }
+
+    private void ClearRenderTexture(RenderTexture rt)
+    {
+        RenderTexture.active = rt;
+        GL.Clear(true, true, Color.clear);
+        RenderTexture.active = null;
     }
 
     void SetupCameras()
@@ -192,6 +203,9 @@ public class FOVSystem : MonoBehaviour
     void OnDestroy()
     {
         ReleaseTextures();
+
+        if (RenderTexture.active != null)
+            RenderTexture.active = null;
     }
 
     public void UpdateTextureSizes(Vector2Int newSize)

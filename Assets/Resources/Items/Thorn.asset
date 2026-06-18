@@ -15,10 +15,11 @@ MonoBehaviour:
   itemName: "\u041A\u043E\u043B\u044E\u0447\u043A\u0430"
   icon: {fileID: 21300000, guid: c35e87b6c930de64ab7bcb630a74b88b, type: 3}
   isStackable: 1
-  maxStackSize: 3
+  maxStackSize: 4
   zones: 
+  zoneOverrides: []
   baseWeight: 10
   minCount: 0
   maxCount: 999
-  value: 10
+  value: 5
   prefab: {fileID: 2610664303137330210, guid: eadf186a9cccbee4fae84413931bdd2a, type: 3}

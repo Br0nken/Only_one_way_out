@@ -57,6 +57,7 @@ public class Workstation : MonoBehaviour, IInteractable
         if (_currentUses <= 0) return;
 
         LoadRecipes();
+        GameManager.Instance.Pause(false);
         CraftingUI.Instance.ShowCraftingMenu(this, player);
     }
 

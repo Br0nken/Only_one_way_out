@@ -17,8 +17,9 @@ MonoBehaviour:
   isStackable: 0
   maxStackSize: 1
   zones: 
+  zoneOverrides: []
   baseWeight: 10
   minCount: 6
   maxCount: 999
-  value: 10
+  value: 20
   prefab: {fileID: 2610664303137330210, guid: e8325ac33cda5f24e9fdb6de083c4efd, type: 3}

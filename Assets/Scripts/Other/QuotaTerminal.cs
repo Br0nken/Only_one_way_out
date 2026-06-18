@@ -8,6 +8,7 @@ public class QuotaTerminal : MonoBehaviour, IInteractable
 
     public void Interact(PlayerManager player)
     {
+        GameManager.Instance.Pause(false);
         QuotaUI.Instance.Show(player);
     }
 }

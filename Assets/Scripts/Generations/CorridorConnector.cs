@@ -588,27 +588,6 @@ public class CorridorConnector : MonoBehaviour
             RoomData roomA = roomPair.Item1;
             RoomData roomB = roomPair.Item2;
 
-            // РЕГИСТРИРУЕМ СВЯЗИ МЕЖДУ ТАЙЛАМИ КОРИДОРА
-            for (int i = 0; i < corridor.Path.Count - 1; i++)
-            {
-                GridManager.RegisterTileConnection(corridor.Path[i], corridor.Path[i + 1]);
-            }
-
-            // РЕГИСТРИРУЕМ СВЯЗЬ МЕЖДУ КОМНАТОЙ И КОРИДОРОМ
-            // Нужно получить первый тайл коридора и тайл выхода из комнаты
-            if (corridor.Path.Count > 0)
-            {
-                // Получаем выходы комнат
-                var exitA = GetExitTileForRoom(roomA, corridor);
-                var exitB = GetExitTileForRoom(roomB, corridor);
-
-                if (exitA != default)
-                    GridManager.RegisterTileConnection(exitA, corridor.Path[0]);
-
-                if (exitB != default && corridor.Path.Count > 0)
-                    GridManager.RegisterTileConnection(exitB, corridor.Path[corridor.Path.Count - 1]);
-            }
-
             for (int i = 0; i < corridor.Path.Count; i++)
             {
                 GameObject prefab = GetCorridorPrefabByZone(
@@ -629,7 +608,12 @@ public class CorridorConnector : MonoBehaviour
                     0f);
 
                 var corridorObj = Instantiate(prefab, pos, Quaternion.identity);
-                RoomVisibilityManager.Instance.RegisterRoom(corridorObj);
+
+                if (RoomVisibilityManager.Instance != null)
+                {
+                    RoomVisibilityManager.Instance.RegisterRoom(corridorObj);
+                }
+
                 corridorObj.name = $"Corridor_{roomA.ZoneType}-{roomB.ZoneType}_{corridor.SegmentTypes[i]}_{i}";
                 spawnedCorridors.Add(corridorObj);
             }
@@ -640,11 +624,6 @@ public class CorridorConnector : MonoBehaviour
 
     public void SpawnWallRemovers(List<RoomData> rooms)
     {
-        ClearExistingWallRemovers();
-
-        GameObject wallRemoverPrefab = CreateWallRemoverPrefab("Wall");
-        GameObject extraRemoverPrefab = CreateWallRemoverPrefab("Obstacle");
-
         foreach (var room in rooms)
         {
             foreach (var conn in room.Connections)
@@ -654,62 +633,45 @@ public class CorridorConnector : MonoBehaviour
                     Vector2Int exitWorldPos = room.WorldPosition + conn.LocalPosition;
                     Vector2Int directionOffset = DirectionUtils.ToVector2Int(conn.Direction);
 
-                    // Основной удалитель стен
-                    Vector3 wallRemovePos = new Vector3(
+                    // Основной удалитель стен (было 0.2f)
+                    Vector3 wallCheckPos = new Vector3(
                         (exitWorldPos.x + directionOffset.x * 0.2f) * TileWorldSize,
                         (exitWorldPos.y + directionOffset.y * 0.2f) * TileWorldSize,
                         0f);
 
-                    var wallRemoverObj = Instantiate(wallRemoverPrefab, wallRemovePos, Quaternion.identity);
-                    wallRemoverObj.GetComponent<BoxCollider2D>().size = new Vector2(1f, 1f);
-                    wallRemoverObj.name = $"WallRemover_{room.WorldPosition}_{conn.Direction}";
-                    spawnedWallRemovers.Add(wallRemoverObj);
+                    RemoveWallsAt(wallCheckPos, new Vector2(1f, 1f), "Wall");
 
-                    // Дополнительный удалитель для большей зоны
-                    Vector3 extraRemovePos = new Vector3(
+                    // Дополнительный удалитель (было 0.3f)
+                    Vector3 extraCheckPos = new Vector3(
                         (exitWorldPos.x + directionOffset.x * 0.3f) * TileWorldSize,
                         (exitWorldPos.y + directionOffset.y * 0.3f) * TileWorldSize,
                         0f);
 
-                    var extraRemoverObj = Instantiate(extraRemoverPrefab, extraRemovePos, Quaternion.identity);
-                    var extraCollider = extraRemoverObj.GetComponent<BoxCollider2D>();
-
+                    Vector2 extraSize;
                     if (conn.Direction.IsVertical())
-                    {
-                        extraCollider.size = new Vector2(3f, 1f);
-                    }
+                        extraSize = new Vector2(3f, 1f);
                     else
-                    {
-                        extraCollider.size = new Vector2(1f, 3f);
-                    }
+                        extraSize = new Vector2(1f, 3f);
 
-                    extraRemoverObj.name = $"ExtraRemover_{room.WorldPosition}_{conn.Direction}";
-                    spawnedWallRemovers.Add(extraRemoverObj);
+                    RemoveWallsAt(extraCheckPos, extraSize, "Obstacle");
                 }
             }
         }
-
-        // Очищаем временные префабы
-        Destroy(wallRemoverPrefab);
-        Destroy(extraRemoverPrefab);
-
-        Debug.Log($"Создано {spawnedWallRemovers.Count} удалителей стен");
     }
 
-    private GameObject CreateWallRemoverPrefab(string targetTag)
+    private void RemoveWallsAt(Vector3 position, Vector2 size, string tag)
     {
-        GameObject prefab = new GameObject($"WallRemover_{targetTag}");
-        var remover = prefab.AddComponent<WallRemover>();
-        remover.TargetTag = targetTag;
+        Collider2D[] hits = Physics2D.OverlapBoxAll(position, size, 0f);
 
-        var collider = prefab.AddComponent<BoxCollider2D>();
-        collider.isTrigger = true;
-
-        var rb = prefab.AddComponent<Rigidbody2D>();
-        rb.isKinematic = true;
-        rb.simulated = true;
-
-        return prefab;
+        foreach (var hit in hits)
+        {
+            if (hit.CompareTag(tag))
+            {
+                hit.gameObject.isStatic = false;
+                Destroy(hit.gameObject);
+                Debug.Log($"Удалена стена {hit.name} с тегом {tag} на позиции {hit.transform.position}");
+            }
+        }
     }
 
     private GameObject GetCorridorPrefabByZone(SegmentType type, RoomZoneType zoneA, RoomZoneType zoneB)

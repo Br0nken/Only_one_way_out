@@ -5,18 +5,29 @@ public class QuotaManager : MonoBehaviour
     public static QuotaManager Instance;
 
     [Header("Quota")]
-    public int RequiredQuota = 100;
+    public int RequiredQuota;
     public int CurrentQuota = 0;
 
     [Header("Cycle")]
     public int CurrentCycle = 0;
     public int MaxCycles = 3;
 
+    [Header("Scaling")]
+    [SerializeField] private int baseQuota = 100;
+    [SerializeField] private float multiplier = 1.5f;
+
     private bool quotaMet;
 
     private void Awake()
     {
         Instance = this;
+        CalculateQuotaFromSave();
+    }
+
+    private void CalculateQuotaFromSave()
+    {
+        int runs = SaveManager.LoadRuns();
+        RequiredQuota = Mathf.RoundToInt(baseQuota * Mathf.Pow(multiplier, runs));
     }
 
     public void AddValue(int amount)
@@ -29,6 +40,11 @@ public class QuotaManager : MonoBehaviour
         if (CurrentQuota >= RequiredQuota)
         {
             quotaMet = true;
+
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex == 2)
+            {
+                GameManager.Instance.QuotaCompleted();
+            }
         }
     }
 
@@ -52,12 +68,12 @@ public class QuotaManager : MonoBehaviour
         }
     }
 
-    public void UpgradeQuota()
+    public void ResetForNextRun()
     {
         CurrentQuota = 0;
         CurrentCycle = 0;
         quotaMet = false;
 
-        RequiredQuota = Mathf.RoundToInt(RequiredQuota * 1.5f);
+        CalculateQuotaFromSave();
     }
 }

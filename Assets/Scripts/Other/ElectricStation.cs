@@ -20,6 +20,7 @@ public class ElectricStation : MonoBehaviour, IInteractable
 
     public void Interact(PlayerManager player)
     {
+        if (alreadyUsed) return;
         player.flashlight.Recharge(_rechargeAmount);
         _audioSource?.PlayOneShot(_rechargeSound);
         alreadyUsed = true;

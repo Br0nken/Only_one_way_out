@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -22,7 +23,16 @@ public class MonsterManager : MonoBehaviour
 
     public void EnableMonster()
     {
-        // Уничтожаем старого
+        StartCoroutine(EnableMonsterCoroutine());
+    }
+
+    // ДОБАВЬ НОВЫЙ МЕТОД:
+    private IEnumerator EnableMonsterCoroutine()
+    {
+        // Кадр 1: даём завершиться другим операциям (свет, звуки)
+        yield return null;
+
+        // Уничтожаем старого монстра если есть
         if (currentMonster != null)
         {
             Destroy(currentMonster);
@@ -32,14 +42,17 @@ public class MonsterManager : MonoBehaviour
         if (allRooms == null || allRooms.Count == 0)
         {
             Debug.LogWarning("Нет комнат для спавна монстра");
-            return;
+            yield break;
         }
 
-        // Убеждаемся что GridManager заполнен
+        // Заполняем GridManager если нужно
         EnsureGridManagerIsFilled();
 
+        // Кадр 2
+        yield return null;
+
         Transform player = GameObject.FindGameObjectWithTag("Player")?.transform;
-        if (player == null) return;
+        if (player == null) yield break;
 
         Vector2Int playerTile = MonsterPathfinder.Instance.WorldToGrid(player.position);
 
@@ -55,7 +68,7 @@ public class MonsterManager : MonoBehaviour
         // Находим комнату для спавна
         RoomData spawnRoom = FindSpawnRoom(playerRoom);
 
-        if (spawnRoom == null) return;
+        if (spawnRoom == null) yield break;
 
         // Находим свободный тайл
         Vector2Int spawnTile = FindFreeTileInRoom(spawnRoom);
@@ -66,7 +79,42 @@ public class MonsterManager : MonoBehaviour
             spawnTile = spawnRoom.WorldPosition + firstTile;
         }
 
+        // Спавним монстра
         SpawnMonsterAtTile(spawnTile, spawnRoom);
+
+        // Кадр 3: даём монстру проинициализироваться
+        yield return null;
+
+        // ПРОГРЕВ КЭША ПАССФАЙНДЕРА — строим тестовый путь
+        Vector2Int warmupTarget = GetWarmupTarget(spawnRoom, playerRoom);
+        if (warmupTarget != default)
+        {
+            List<Vector2Int> testPath = MonsterPathfinder.Instance.FindPath(spawnTile, warmupTarget);
+            Debug.Log($"[Monster] Прогрев кэша: путь из {testPath?.Count ?? 0} шагов");
+        }
+
+        Debug.Log("[Monster] Спавн завершён без лагов");
+    }
+
+    private Vector2Int GetWarmupTarget(RoomData spawnRoom, RoomData playerRoom)
+    {
+        // Ищем комнату подальше от спавна для прогрева
+        var farRooms = RoomGraph.Instance.GetRoomsAtDistance(spawnRoom, 3);
+
+        if (farRooms != null && farRooms.Count > 0)
+        {
+            var targetRoom = farRooms[Random.Range(0, farRooms.Count)];
+            return targetRoom.WorldPosition + targetRoom.OccupiedTiles[0];
+        }
+
+        // Если нет дальних — берём комнату игрока
+        if (playerRoom != null && playerRoom != spawnRoom)
+        {
+            return playerRoom.WorldPosition + playerRoom.OccupiedTiles[0];
+        }
+
+        // Вообще любой тайл
+        return allRooms[Random.Range(0, allRooms.Count)].WorldPosition;
     }
 
     private void EnsureGridManagerIsFilled()
@@ -145,29 +193,10 @@ public class MonsterManager : MonoBehaviour
 
     Vector2Int FindFreeTileInRoom(RoomData room)
     {
-        List<Vector2Int> freeTiles = new List<Vector2Int>();
+        if (room == null || room.OccupiedTiles.Count == 0) return default;
 
-        foreach (var localTile in room.OccupiedTiles)
-        {
-            Vector2Int worldTile = room.WorldPosition + localTile;
-            Vector3 worldPos = MonsterPathfinder.Instance.GridToWorld(worldTile);
-
-            Collider2D[] hits = Physics2D.OverlapCircleAll(worldPos, 0.6f);
-            bool hasObstacle = false;
-            foreach (var hit in hits)
-            {
-                if (hit.GetComponent<Obstacle>() != null)
-                {
-                    hasObstacle = true;
-                    break;
-                }
-            }
-
-            if (!hasObstacle)
-                freeTiles.Add(worldTile);
-        }
-
-        return freeTiles.Count > 0 ? freeTiles[Random.Range(0, freeTiles.Count)] : default;
+        var localTile = room.OccupiedTiles[Random.Range(0, room.OccupiedTiles.Count)];
+        return room.WorldPosition + localTile;
     }
 
     private void SpawnMonsterAtTile(Vector2Int tile, RoomData room)

@@ -20,5 +20,5 @@ MonoBehaviour:
   baseWeight: 10
   minCount: 4
   maxCount: 999
-  value: 10
+  value: 16
   prefab: {fileID: 2610664303137330210, guid: 04385a2af25985048b913063683e66a3, type: 3}

@@ -25,7 +25,11 @@ public class Barricade : MonoBehaviour, IInteractable, IDamageable
         _audioSource?.PlayOneShot(_breakSound);
         if (_health <= 0)
         {
-            Destroy(gameObject);
+            SpriteRenderer sprite = gameObject.GetComponent<SpriteRenderer>();
+            sprite.enabled = false;
+            BoxCollider2D boxCollider2D = gameObject.GetComponent<BoxCollider2D>();
+            boxCollider2D.enabled = false;
+            Destroy(gameObject, 2f);
         }
     }
 }

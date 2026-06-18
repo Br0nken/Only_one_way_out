@@ -20,4 +20,4 @@ MonoBehaviour:
     requiredCount: 2
   resultPrefab: {fileID: 2610664303137330210, guid: 3f3105123269d6343b9e3a83267c45a7, type: 3}
   resultCount: 1
-  workstationType: 0
+  workstationType: 3

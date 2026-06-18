@@ -56,7 +56,7 @@ public class LootManager : MonoBehaviour
                 continue;
 
             // Генерим пул (с минимумами и весами)
-            var zoneLoot = GenerateZoneLoot(zoneItems, zoneLootCount);
+            var zoneLoot = GenerateZoneLoot(zoneItems, zoneLootCount, zone);
 
             // Берём спауны этой зоны
             if (!zoneSpawnPoints.ContainsKey(zone))
@@ -105,16 +105,18 @@ public class LootManager : MonoBehaviour
         return false;
     }
 
-    private List<ItemData> GenerateZoneLoot(List<ItemData> items, int targetCount)
+    private List<ItemData> GenerateZoneLoot(List<ItemData> items, int targetCount, RoomZoneType zone)
     {
         List<ItemData> pool = new List<ItemData>();
-
         Dictionary<ItemData, int> counts = items.ToDictionary(i => i, i => 0);
 
-        // Минимумы
+        // Минимумы (с учётом зоны)
         foreach (var item in items)
         {
-            for (int i = 0; i < item.minCount; i++)
+            LootZone lootZone = ConvertToLootZone(zone);
+            item.GetSpawnSettings(lootZone, out int weight, out int minCount, out int maxCount);
+
+            for (int i = 0; i < minCount; i++)
             {
                 pool.Add(item);
                 counts[item]++;
@@ -124,7 +126,7 @@ public class LootManager : MonoBehaviour
         // Добивка весами
         while (pool.Count < targetCount)
         {
-            var item = GetWeightedRandom(items, counts);
+            var item = GetWeightedRandom(items, counts, zone);
             pool.Add(item);
             counts[item]++;
         }
@@ -132,16 +134,19 @@ public class LootManager : MonoBehaviour
         return pool;
     }
 
-    private ItemData GetWeightedRandom(List<ItemData> items, Dictionary<ItemData, int> counts)
+    private ItemData GetWeightedRandom(List<ItemData> items, Dictionary<ItemData, int> counts, RoomZoneType zone)
     {
         float totalWeight = 0f;
         Dictionary<ItemData, float> weights = new Dictionary<ItemData, float>();
 
         foreach (var item in items)
         {
-            float weight = item.baseWeight;
+            LootZone lootZone = ConvertToLootZone(zone);
+            item.GetSpawnSettings(lootZone, out int baseW, out int minC, out int maxC);
 
-            float modifier = 1f - (counts[item] / (float)Mathf.Max(1, item.maxCount));
+            float weight = baseW;
+
+            float modifier = 1f - (counts[item] / (float)Mathf.Max(1, maxC));
             modifier = Mathf.Clamp(modifier, 0.3f, 1.5f);
 
             weight *= modifier;
@@ -160,5 +165,16 @@ public class LootManager : MonoBehaviour
         }
 
         return items[Random.Range(0, items.Count)];
+    }
+
+    private LootZone ConvertToLootZone(RoomZoneType roomZone)
+    {
+        return roomZone switch
+        {
+            RoomZoneType.Base => LootZone.Common,
+            RoomZoneType.Med => LootZone.Medical,
+            RoomZoneType.Electro => LootZone.Electrical,
+            _ => LootZone.Common
+        };
     }
 }

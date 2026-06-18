@@ -8,6 +8,15 @@ public enum LootZone
     Any
 }
 
+[System.Serializable]
+public class ZoneSpawnSettings
+{
+    public LootZone zone;
+    public int weight = 10;
+    public int minCount = 1;
+    public int maxCount = 999;
+}
+
 [CreateAssetMenu(fileName = "New Item", menuName = "Survival/Item")]
 public class ItemData : ScriptableObject
 {
@@ -19,6 +28,10 @@ public class ItemData : ScriptableObject
 
     [Header("Spawn Settings")]
     public LootZone[] zones;
+
+    [Header("Zone-specific settings (optional)")]
+    public ZoneSpawnSettings[] zoneOverrides;
+
     public int baseWeight = 10;
     public int minCount = 0;
     public int maxCount = 999;
@@ -28,4 +41,27 @@ public class ItemData : ScriptableObject
 
     [Header("Prefab")]
     public GameObject prefab;
+
+    // Вспомогательный метод для получения настроек под зону
+    public void GetSpawnSettings(LootZone targetZone, out int weight, out int minCount, out int maxCount)
+    {
+        if (zoneOverrides != null)
+        {
+            foreach (var ov in zoneOverrides)
+            {
+                if (ov.zone == targetZone)
+                {
+                    weight = ov.weight;
+                    minCount = ov.minCount;
+                    maxCount = ov.maxCount;
+                    return;
+                }
+            }
+        }
+
+        // Дефолтные
+        weight = baseWeight;
+        minCount = this.minCount;
+        maxCount = this.maxCount;
+    }
 }

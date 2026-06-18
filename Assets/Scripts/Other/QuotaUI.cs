@@ -21,6 +21,7 @@ public class QuotaUI : MonoBehaviour
     public bool IsOpened => panel.activeInHierarchy;
 
     private PlayerManager currentPlayer;
+    private bool wasPausedBefore; // Запоминаем была ли пауза
 
     private void Awake()
     {
@@ -33,16 +34,11 @@ public class QuotaUI : MonoBehaviour
         currentPlayer = player;
         panel.SetActive(true);
 
+        // Запоминаем было ли меню паузы открыто
+        wasPausedBefore = PauseManager.Instance != null && PauseManager.Instance.IsPaused;
+
         player.playerUI.HideUIBars();
         Refresh();
-    }
-
-    public void Hide()
-    {
-        panel.SetActive(false);
-
-        if (currentPlayer != null)
-            currentPlayer.playerUI.ShowUIBars();
     }
 
     private void Update()
@@ -51,7 +47,10 @@ public class QuotaUI : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            Hide();
+            panel.SetActive(false);
+            currentPlayer.playerUI.ShowUIBars();
+            GameManager.Instance.ignoreNextEscape = true;
+            GameManager.Instance.Resume();
         }
     }
 
@@ -66,7 +65,7 @@ public class QuotaUI : MonoBehaviour
 
         if (quotaDone)
         {
-            postQuotaText.text = "Квота выполнена. Ожидайте завершения цикла(День + Ночь).";
+            postQuotaText.text = "Квота выполнена. Ожидайте завершения цикла (День + Ночь).";
             return;
         }
 

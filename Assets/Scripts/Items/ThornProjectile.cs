@@ -24,6 +24,8 @@ public class ThornProjectile : MonoBehaviour
             {
                 stunnable.Stun(_stunDuration);
             }
+            BoxCollider2D collider2D = gameObject.GetComponent<BoxCollider2D>();
+            collider2D.enabled = false;
             Destroy(gameObject, 2f);
         }
     }

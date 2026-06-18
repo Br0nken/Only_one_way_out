@@ -10,14 +10,31 @@ public class RoomVisibilityManager : MonoBehaviour
     private float activationRadius = 30f;
     private float checkInterval = 1f;
     private float lastCheckTime;
+    private bool isInitialized = false;
 
     void Awake()
     {
         Instance = this;
+        enabled = false;
+    }
+
+    public void Initialize()
+    {
+        isInitialized = true;
+        enabled = true;
+
+        foreach (var room in allRooms)
+        {
+            if (room != null) room.SetActive(true);
+        }
+
+        Debug.Log($"[RoomVisibility] »ÌËˆË‡ÎËÁËÓ‚‡Ì Ò {allRooms.Count} ÍÓÏÌ‡Ú‡ÏË");
     }
 
     void Update()
     {
+        if (!isInitialized) return;
+
         if (player == null)
         {
             player = FindObjectOfType<PlayerMovement>()?.transform;
@@ -50,17 +67,22 @@ public class RoomVisibilityManager : MonoBehaviour
 
                 if (room.activeSelf != shouldBeActive)
                 {
-                    room.SetActive(shouldBeActive);
+                    if (shouldBeActive)
+                    {
+                        room.SetActive(true);
+
+                        // œ–»Õ”ƒ»“≈À‹ÕŒ ”ƒ¿Àﬂ≈Ã —“≈Õ€ œŒ—À≈ ¿ “»¬¿÷»»
+                        if (LevelGeneratorCoordinator.Instance != null)
+                        {
+                            LevelGeneratorCoordinator.Instance.ForceRemoveWallsInRoom(room);
+                        }
+                    }
+                    else
+                    {
+                        room.SetActive(false);
+                    }
                 }
             }
-        }
-    }
-
-    public static void RegisterRoomStatic(GameObject room)
-    {
-        if (Instance != null)
-        {
-            Instance.RegisterRoom(room);
         }
     }
 }

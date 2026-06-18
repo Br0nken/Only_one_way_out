@@ -63,13 +63,11 @@ public class PlayerUI : MonoBehaviour
     {
         _bars.SetActive(false);
         _playerManager.playerInteractor.IsInteractingNow = true;
-        Time.timeScale = 0f;
     }
 
     public void ShowUIBars()
     {
         _bars.SetActive(true);
         _playerManager.playerInteractor.IsInteractingNow = false;
-        Time.timeScale = 1f;
     }
 }

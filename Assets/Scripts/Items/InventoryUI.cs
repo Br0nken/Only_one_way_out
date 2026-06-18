@@ -45,6 +45,12 @@ public class InventoryUI : MonoBehaviour
 
             var countText = slot.transform.Find("Count").GetComponent<TMP_Text>();
             countText.text = "";
+
+            var countBG = slot.transform.Find("Panel").GetComponent<Image>();
+            if (countBG != null)
+            {
+                countBG.enabled = false;
+            }
         }
     }
 
@@ -77,9 +83,7 @@ public class InventoryUI : MonoBehaviour
                 _slotIcons[i].enabled = true;
 
                 _slotsParent.GetChild(i).Find("Panel").GetComponent<Image>().enabled = false;
-
                 _slotsParent.GetChild(i).Find("Count").GetComponent<TMP_Text>().text = "";
-                _slotsParent.GetChild(i).Find("Panel").GetComponent<Image>().enabled = false;
             }
 
             _slotImages[i].sprite = (_playerManager.playerInteractor.CurrentSlot == i)

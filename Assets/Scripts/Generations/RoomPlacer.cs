@@ -53,7 +53,7 @@ public class RoomPlacer
 
         roomCountMainZone = mainBranchCount + branchCount * branchLength + microBranchesCount * microBranchLength - 1;
         workbenchCount = (roomCountMainZone - (roomCountMainZone % roomsForWorkbench)) / roomsForWorkbench;
-        roomCountSubZone = subZoneMainCount + subZoneBranchCount * subZoneBranchLength;
+        roomCountSubZone = subZoneMainCount + subZoneBranchCount * subZoneBranchLength + 1;
         workbenchZoneCount = (roomCountSubZone - (roomCountSubZone % roomsForWorkbench)) / roomsForWorkbench;
 
         availableRoomPrefabs = allRoomPrefabs.Where(p => p.ZoneType == RoomZoneType.Base).ToList();
@@ -62,7 +62,7 @@ public class RoomPlacer
 
         availableRoomNonePrefabs = availableRoomPrefabs.Where(p => p.Interactive == RoomInteractiveType.None).ToList();
         availableRoomQuotaPrefabs = availableRoomPrefabs.Where(p => p.Interactive == RoomInteractiveType.QuotaTerminal).ToList();
-        availableRoomWorkbenchPrefabs = availableRoomPrefabs.Where(p => p.Interactive == RoomInteractiveType.Workbench).ToList(); 
+        availableRoomWorkbenchPrefabs = availableRoomPrefabs.Where(p => p.Interactive == RoomInteractiveType.Workbench).ToList();
 
         var startRoom = CreateRandomRoom(Vector2Int.zero, availableRoomQuotaPrefabs);
         placedRooms.Add(startRoom);
@@ -82,20 +82,11 @@ public class RoomPlacer
             {
                 workbenchPlace++;
             }
+
             Debug.Log($"Попытка разместить комнату {i + 1} основной ветки...");
 
-            RoomData newRoom;
-
-            if (Random.Range(1, roomsForWorkbench + 1) > roomsForWorkbench - workbenchPlace && canPlaceWorkbench && currentWorkbenchCount < workbenchCount)
-            {
-                newRoom = PlaceRoomNearby(previousRoom, availableRoomWorkbenchPrefabs);
-                currentWorkbenchCount++;
-                canPlaceWorkbench = false;
-            }
-            else
-            {
-                newRoom = PlaceRoomNearby(previousRoom, availableRoomNonePrefabs);
-            }
+            RoomData newRoom = TryPlaceWorkbenchOrNormal(previousRoom, availableRoomWorkbenchPrefabs, availableRoomNonePrefabs,
+                ref currentWorkbenchCount, ref canPlaceWorkbench, workbenchCount);
 
             if (newRoom != null)
             {
@@ -120,7 +111,7 @@ public class RoomPlacer
             foreach (var room in placedRooms)
             {
                 int connections = CountConnections(room);
-                if (connections == 2) // Подходят
+                if (connections == 2)
                     branchCandidates.Add(room);
             }
 
@@ -139,8 +130,7 @@ public class RoomPlacer
                 {
                     RoomData branchRoot = branchCandidates[attempts % branchCandidates.Count];
 
-                    // Пытаемся создать основную ветку
-                    if (TryCreateMainBranch(branchRoot, availableRoomNonePrefabs, out int roomsCreated))
+                    if (TryCreateMainBranch(branchRoot, out int roomsCreated))
                     {
                         createdBranches++;
                         Debug.Log($"✓ Основная ветка #{createdBranches} от {branchRoot.WorldPosition}, создано комнат: {roomsCreated}");
@@ -153,26 +143,57 @@ public class RoomPlacer
             }
         }
 
-        CreateMicroBranches(availableRoomNonePrefabs);
+        CreateMicroBranches();
 
         roomCountBeforeSubZone = placedRooms.Count;
 
         CreateSubZone(allRoomPrefabs);
         CreateSubZone1(allRoomPrefabs);
 
+        int totalWorkbenches = placedRooms.Count(r => r.Interactive == RoomInteractiveType.Workbench);
+        int baseWorkbenches = placedRooms.Count(r => r.Interactive == RoomInteractiveType.Workbench && r.ZoneType == RoomZoneType.Base);
+        int medWorkbenches = placedRooms.Count(r => r.Interactive == RoomInteractiveType.Workbench && r.ZoneType == RoomZoneType.Med);
+        int electroWorkbenches = placedRooms.Count(r => r.Interactive == RoomInteractiveType.Workbench && r.ZoneType == RoomZoneType.Electro);
+
+        Debug.Log($"=== СТАТИСТИКА ВЕРСТАКОВ ===");
+        Debug.Log($"Всего верстаков: {totalWorkbenches} (цель: {workbenchCount + workbenchZoneCount * 2})");
+        Debug.Log($"  Основная зона: {baseWorkbenches} / цель: {workbenchCount}");
+        Debug.Log($"  Med зона: {medWorkbenches} / цель: {workbenchZoneCount}");
+        Debug.Log($"  Electro зона: {electroWorkbenches} / цель: {workbenchZoneCount}");
+
         Debug.Log($"=== ГЕНЕРАЦИЯ ЗАВЕРШЕНА ===");
         Debug.Log($"Всего комнат: {placedRooms.Count}");
         Debug.Log($"Основных соединений: {roomPairsToConnect.Count}");
         Debug.Log($"Занято тайлов: {occupiedTiles.Count}");
 
-        // Выводим позиции всех комнат для отладки
         for (int i = 0; i < placedRooms.Count; i++)
         {
             Debug.Log($"Комната {i}: {placedRooms[i].WorldPosition}, размер: {GetRoomBounds(placedRooms[i]).size}");
         }
     }
 
-    private bool TryCreateMainBranch(RoomData startRoom, List<RoomDataHolder> prefabs, out int roomsCreated)
+    // Вспомогательный метод: пытается поставить верстак, если нет — обычную комнату
+    private RoomData TryPlaceWorkbenchOrNormal(RoomData anchorRoom,
+        List<RoomDataHolder> workbenchPrefabs, List<RoomDataHolder> normalPrefabs,
+        ref int currentCount, ref bool canPlace, int maxCount)
+    {
+        if (Random.Range(1, roomsForWorkbench + 1) > roomsForWorkbench - workbenchPlace
+            && canPlace && currentCount < maxCount)
+        {
+            RoomData room = PlaceRoomNearby(anchorRoom, workbenchPrefabs);
+            if (room != null)
+            {
+                currentCount++;
+                canPlace = false;
+                Debug.Log($"✅ Верстак размещён в {room.WorldPosition}");
+                return room;
+            }
+        }
+
+        return PlaceRoomNearby(anchorRoom, normalPrefabs);
+    }
+
+    private bool TryCreateMainBranch(RoomData startRoom, out int roomsCreated)
     {
         roomsCreated = 0;
         RoomData currentRoom = startRoom;
@@ -189,32 +210,20 @@ public class RoomPlacer
                 workbenchPlace++;
             }
 
-
-            RoomData nextRoom;
-
-            if (Random.Range(1, roomsForWorkbench + 1) > roomsForWorkbench - workbenchPlace && canPlaceWorkbench && currentWorkbenchCount < workbenchCount)
-            {
-                nextRoom = PlaceRoomNearby(currentRoom, availableRoomWorkbenchPrefabs);
-                currentWorkbenchCount++;
-                canPlaceWorkbench = false;
-            }
-            else
-            {
-                nextRoom = PlaceRoomNearby(currentRoom, availableRoomNonePrefabs);
-            }
+            RoomData nextRoom = TryPlaceWorkbenchOrNormal(currentRoom, availableRoomWorkbenchPrefabs, availableRoomNonePrefabs,
+                ref currentWorkbenchCount, ref canPlaceWorkbench, workbenchCount);
 
             if (nextRoom == null)
             {
-                // Не смогли разместить следующую комнату
                 if (depth == 0)
                 {
                     Debug.Log($"✗ Основная ветка: не удалось разместить первую комнату от {startRoom.WorldPosition}");
-                    return false; // Не создали ни одной комнаты
+                    return false;
                 }
                 else
                 {
                     Debug.Log($"⚠ Основная ветка: создана частичная ветка ({roomsCreated}/{branchLength} комнат)");
-                    break; // Создали частичную ветку
+                    break;
                 }
             }
 
@@ -229,13 +238,12 @@ public class RoomPlacer
         return roomsCreated > 0;
     }
 
-    private void CreateMicroBranches(List<RoomDataHolder> availableRoomPrefabs)
+    private void CreateMicroBranches()
     {
         if (microBranchesCount <= 0 || microBranchLength <= 0) return;
 
         Debug.Log($"=== СОЗДАНИЕ МИКРО-РАЗВИЛОК (длина: {microBranchLength}) ===");
 
-        // Находим комнаты для развилок (с 2 соединениями)
         List<RoomData> forkCandidates = new List<RoomData>();
         foreach (var room in placedRooms)
         {
@@ -259,8 +267,7 @@ public class RoomPlacer
         {
             RoomData sourceRoom = forkCandidates[attempts % forkCandidates.Count];
 
-            // Пытаемся создать микро-развилку заданной длины
-            if (TryCreateMicroBranch(sourceRoom, availableRoomPrefabs, out int roomsCreated))
+            if (TryCreateMicroBranch(sourceRoom, out int roomsCreated))
             {
                 createdBranches++;
                 Debug.Log($"✓ Микро-развилка #{createdBranches} от {sourceRoom.WorldPosition}, создано комнат: {roomsCreated}");
@@ -272,7 +279,7 @@ public class RoomPlacer
         Debug.Log($"Создано микро-развилок: {createdBranches}/{microBranchesCount}");
     }
 
-    private bool TryCreateMicroBranch(RoomData startRoom, List<RoomDataHolder> prefabs, out int roomsCreated)
+    private bool TryCreateMicroBranch(RoomData startRoom, out int roomsCreated)
     {
         roomsCreated = 0;
         RoomData currentRoom = startRoom;
@@ -289,26 +296,15 @@ public class RoomPlacer
                 workbenchPlace++;
             }
 
-            RoomData nextRoom;
-
-            if (Random.Range(1, roomsForWorkbench + 1) > roomsForWorkbench - workbenchPlace && canPlaceWorkbench && currentWorkbenchCount < workbenchCount)
-            {
-                nextRoom = PlaceRoomNearby(currentRoom, availableRoomWorkbenchPrefabs);
-                currentWorkbenchCount++;
-                canPlaceWorkbench = false;
-            }
-            else
-            {
-                nextRoom = PlaceRoomNearby(currentRoom, availableRoomNonePrefabs);
-            }
+            RoomData nextRoom = TryPlaceWorkbenchOrNormal(currentRoom, availableRoomWorkbenchPrefabs, availableRoomNonePrefabs,
+                ref currentWorkbenchCount, ref canPlaceWorkbench, workbenchCount);
 
             if (nextRoom == null)
             {
-                // Не смогли разместить следующую комнату
                 if (depth == 0)
-                    return false; // Не создали ни одной комнаты
+                    return false;
                 else
-                    break; // Создали частичную ветку
+                    break;
             }
 
             placedRooms.Add(nextRoom);
@@ -350,8 +346,7 @@ public class RoomPlacer
             return;
         }
 
-        // 5.1. Находим комнату для соединения с под-зоной
-        RoomData connectionRoom = FindConnectionRoomForSubZone();
+        RoomData connectionRoom = FindConnectionRoomForSubZone(zonePrefabs);
         if (connectionRoom == null)
         {
             Debug.LogWarning("Не нашлось комнаты для соединения с под-зоной");
@@ -360,9 +355,8 @@ public class RoomPlacer
 
         Debug.Log($"Выбрана комната {connectionRoom.WorldPosition} для соединения с под-зоной");
 
-        // 5.2. Создаем стартовую комнату под-зоны
         currentWorkbenchZoneCount = 0;
-        RoomData subZoneStartRoom = CreateSubZoneStartRoom(connectionRoom, zonePrefabs);
+        RoomData subZoneStartRoom = CreateSubZoneStartRoom(connectionRoom, zonePrefabs, zoneWorkbenchPrefabs, zoneNonePrefabs);
         if (subZoneStartRoom == null)
         {
             Debug.LogWarning("Не удалось создать стартовую комнату под-зоны");
@@ -375,15 +369,15 @@ public class RoomPlacer
 
         Debug.Log($"Создана стартовая комната под-зоны в {subZoneStartRoom.WorldPosition}");
 
-        // 5.3. Основной костяк под-зоны
         currentZoneRooms = 0;
         canPlaceInteractive = true;
-        GenerateSubZoneMainBranch(subZoneStartRoom, zonePrefabs);
+        GenerateSubZoneMainBranch(subZoneStartRoom, zoneNonePrefabs, zoneWorkbenchPrefabs, availableRoomInteractivePrefabs);
 
-        // 5.4. Ветки под-зоны
-        GenerateSubZoneBranches(zonePrefabs, true);
+        GenerateSubZoneBranches(zoneNonePrefabs, zoneWorkbenchPrefabs, availableRoomInteractivePrefabs, true);
 
-        Debug.Log($"Под-зона создана: {CountSubZoneRooms()} комнат");
+        AddTerminalToZone(zonePrefabs);
+
+        Debug.Log($"Под-зона Med создана: {CountSubZoneRooms()} комнат");
     }
 
     private void CreateSubZone1(List<RoomDataHolder> allRoomPrefabs)
@@ -403,22 +397,20 @@ public class RoomPlacer
             return;
         }
 
-        // 5.1. Находим комнату для соединения с под-зоной
-        RoomData connectionRoom = FindConnectionRoomForSubZone();
+        RoomData connectionRoom = FindConnectionRoomForSubZone(zonePrefabs);
         if (connectionRoom == null)
         {
-            Debug.LogWarning("Не нашлось комнаты для соединения с под-зоной");
+            Debug.LogWarning("Не нашлось комнаты для соединения с под-зоной Electro");
             return;
         }
 
-        Debug.Log($"Выбрана комната {connectionRoom.WorldPosition} для соединения с под-зоной");
+        Debug.Log($"Выбрана комната {connectionRoom.WorldPosition} для соединения с под-зоной Electro");
 
-        // 5.2. Создаем стартовую комнату под-зоны
         currentWorkbenchZoneCount = 0;
-        RoomData subZoneStartRoom = CreateSubZoneStartRoom(connectionRoom, zonePrefabs);
+        RoomData subZoneStartRoom = CreateSubZoneStartRoom(connectionRoom, zonePrefabs, zoneWorkbenchPrefabs, zoneNonePrefabs);
         if (subZoneStartRoom == null)
         {
-            Debug.LogWarning("Не удалось создать стартовую комнату под-зоны");
+            Debug.LogWarning("Не удалось создать стартовую комнату под-зоны Electro");
             return;
         }
 
@@ -426,21 +418,51 @@ public class RoomPlacer
         MarkOccupied(subZoneStartRoom);
         roomPairsToConnect.Add((connectionRoom, subZoneStartRoom));
 
-        Debug.Log($"Создана стартовая комната под-зоны в {subZoneStartRoom.WorldPosition}");
+        Debug.Log($"Создана стартовая комната под-зоны Electro в {subZoneStartRoom.WorldPosition}");
 
-        // 5.3. Основной костяк под-зоны
         currentZoneRooms = 0;
         canPlaceInteractive = true;
-        GenerateSubZoneMainBranch(subZoneStartRoom, zonePrefabs);
+        GenerateSubZoneMainBranch(subZoneStartRoom, zoneNonePrefabs, zoneWorkbenchPrefabs, availableRoomInteractivePrefabs);
 
-        // 5.4. Ветки под-зоны
-        GenerateSubZoneBranches(zonePrefabs, false);
+        GenerateSubZoneBranches(zoneNonePrefabs, zoneWorkbenchPrefabs, availableRoomInteractivePrefabs, false);
+        AddTerminalToZone(zonePrefabs);
 
-        Debug.Log($"Под-зона создана: {CountSubZoneRooms()} комнат");
+        Debug.Log($"Под-зона Electro создана: {CountSubZoneRooms()} комнат");
     }
 
-    // 5.1. Найти комнату для соединения
-    private RoomData FindConnectionRoomForSubZone()
+    private void AddTerminalToZone(List<RoomDataHolder> zonePrefabs)
+    {
+        var terminalPrefabs = zonePrefabs.Where(p => p.Interactive == RoomInteractiveType.QuotaTerminal).ToList();
+        if (terminalPrefabs.Count == 0)
+        {
+            Debug.LogWarning($"Нет префабов терминалов для зоны {zonePrefabs[0].ZoneType}");
+            return;
+        }
+
+        // Ищем комнату для привязки (с 1-2 соединениями)
+        var zoneRooms = placedRooms.Where(r => r.ZoneType == zonePrefabs[0].ZoneType).ToList();
+        var candidates = zoneRooms.Where(r => CountConnections(r) <= 2).ToList();
+        if (candidates.Count == 0) candidates = zoneRooms;
+
+        Shuffle(candidates);
+
+        foreach (var anchor in candidates)
+        {
+            RoomData terminalRoom = PlaceRoomNearby(anchor, terminalPrefabs);
+            if (terminalRoom != null)
+            {
+                placedRooms.Add(terminalRoom);
+                MarkOccupied(terminalRoom);
+                roomPairsToConnect.Add((anchor, terminalRoom));
+                Debug.Log($"✓ Терминал добавлен в {terminalRoom.WorldPosition} (зона {terminalRoom.ZoneType})");
+                return;
+            }
+        }
+
+        Debug.LogWarning($"Не удалось добавить терминал в зону {zonePrefabs[0].ZoneType}");
+    }
+
+    private RoomData FindConnectionRoomForSubZone(List<RoomDataHolder> targetZonePrefabs)
     {
         if (subZoneCandidates.Count == 0)
         {
@@ -458,11 +480,10 @@ public class RoomPlacer
         for (int i = 0; i < subZoneCandidates.Count; i++)
         {
             RoomData candidate = subZoneCandidates[i];
-            RoomData testStartRoom = PlaceRoomNearby(candidate, zonePrefabs);
+            RoomData testStartRoom = PlaceRoomNearby(candidate, targetZonePrefabs);
 
             if (testStartRoom != null)
             {
-                // Удаляем использованную комнату из списка
                 subZoneCandidates.RemoveAt(i);
                 return candidate;
             }
@@ -471,40 +492,21 @@ public class RoomPlacer
         return null;
     }
 
-    private RoomData CreateSubZoneStartRoom(RoomData connectionRoom, List<RoomDataHolder> zonePrefabs)
+    private RoomData CreateSubZoneStartRoom(RoomData connectionRoom, List<RoomDataHolder> allZonePrefabs,
+        List<RoomDataHolder> workbenchPrefabs, List<RoomDataHolder> nonePrefabs)
     {
         workbenchPlace = 0;
         canPlaceWorkbench = true;
-        if (workbenchPlace == roomsForWorkbench)
-        {
-            workbenchPlace = 1;
-            canPlaceWorkbench = true;
-        }
-        else
-        {
-            workbenchPlace++;
-        }
+        workbenchPlace++;
 
-        RoomData startRoom;
-
-        if (Random.Range(1, roomsForWorkbench + 1) > roomsForWorkbench - workbenchPlace && canPlaceWorkbench && currentWorkbenchZoneCount < workbenchZoneCount)
-        {
-            startRoom = PlaceRoomNearby(connectionRoom, zoneWorkbenchPrefabs);
-            currentWorkbenchZoneCount++;
-            canPlaceWorkbench = false;
-        }
-        else
-        {
-            startRoom = PlaceRoomNearby(connectionRoom, zoneNonePrefabs);
-        }
+        RoomData startRoom = TryPlaceWorkbenchOrNormal(connectionRoom, workbenchPrefabs, nonePrefabs,
+            ref currentWorkbenchZoneCount, ref canPlaceWorkbench, workbenchZoneCount);
 
         if (startRoom != null)
             return startRoom;
 
-        // Если не получилось - пробуем с бОльшим расстоянием
         Debug.LogWarning($"Не удалось создать стартовую комнату рядом с {connectionRoom.WorldPosition}");
 
-        // Пробуем все направления с расстояниями 2-4
         List<Direction> directions = new List<Direction> { Direction.North, Direction.South, Direction.East, Direction.West };
         Shuffle(directions);
 
@@ -513,7 +515,7 @@ public class RoomPlacer
             for (int distance = 2; distance <= 4; distance++)
             {
                 Vector2Int tryPosition = CalculatePosition(connectionRoom, dir, distance);
-                RoomData testRoom = CreateRandomRoom(tryPosition, zonePrefabs);
+                RoomData testRoom = CreateRandomRoom(tryPosition, allZonePrefabs);
 
                 if (testRoom != null && !WouldDirectlyCollide(testRoom))
                 {
@@ -526,8 +528,9 @@ public class RoomPlacer
         return null;
     }
 
-    // 5.3. Основной костяк под-зоны
-    private void GenerateSubZoneMainBranch(RoomData startRoom, List<RoomDataHolder> zonePrefabs)
+    private void GenerateSubZoneMainBranch(RoomData startRoom,
+        List<RoomDataHolder> nonePrefabs, List<RoomDataHolder> workbenchPrefabs,
+        List<RoomDataHolder> interactivePrefabs)
     {
         Debug.Log($"Создание основного костяка под-зоны ({subZoneMainCount} комнат)");
 
@@ -536,16 +539,20 @@ public class RoomPlacer
 
         while (created < subZoneMainCount)
         {
-            RoomData newRoom;
+            RoomData newRoom = null;
 
             currentZoneRooms++;
             if (Random.Range(1, roomCountSubZone) > roomCountSubZone - 2 - currentZoneRooms && canPlaceInteractive && workbenchPlace != 4)
             {
-                newRoom = PlaceRoomNearby(previousRoom, availableRoomInteractivePrefabs);
-                canPlaceInteractive = false;
-                workbenchPlace++;
+                newRoom = PlaceRoomNearby(previousRoom, interactivePrefabs);
+                if (newRoom != null)
+                {
+                    canPlaceInteractive = false;
+                    workbenchPlace++;
+                }
             }
-            else
+
+            if (newRoom == null)
             {
                 currentZoneRooms++;
                 if (workbenchPlace == roomsForWorkbench)
@@ -558,16 +565,8 @@ public class RoomPlacer
                     workbenchPlace++;
                 }
 
-                if (Random.Range(1, roomsForWorkbench + 1) > roomsForWorkbench - workbenchPlace && canPlaceWorkbench && currentWorkbenchZoneCount < workbenchZoneCount)
-                {
-                    newRoom = PlaceRoomNearby(previousRoom, zoneWorkbenchPrefabs);
-                    currentWorkbenchZoneCount++;
-                    canPlaceWorkbench = false;
-                }
-                else
-                {
-                    newRoom = PlaceRoomNearby(previousRoom, zoneNonePrefabs);
-                }
+                newRoom = TryPlaceWorkbenchOrNormal(previousRoom, workbenchPrefabs, nonePrefabs,
+                    ref currentWorkbenchZoneCount, ref canPlaceWorkbench, workbenchZoneCount);
             }
 
             if (newRoom != null)
@@ -588,37 +587,31 @@ public class RoomPlacer
         Debug.Log($"Создано комнат основного костяка под-зоны: {created}/{subZoneMainCount}");
     }
 
-    private void GenerateSubZoneBranches(List<RoomDataHolder> zonePrefabs, bool isFirstZone = false)
+    private void GenerateSubZoneBranches(List<RoomDataHolder> nonePrefabs, List<RoomDataHolder> workbenchPrefabs,
+        List<RoomDataHolder> interactivePrefabs, bool isFirstZone = false)
     {
         if (subZoneBranchCount <= 0) return;
 
         Debug.Log($"Создание веток под-зоны ({subZoneBranchCount} веток)");
 
-        // Определяем комнаты текущей под-зоны
-        List<RoomData> currentZoneRooms;
+        List<RoomData> currentZoneRoomsList;
 
         if (!isFirstZone)
         {
-            int firstZoneCount = GetFirstZoneRoomCount();
             int secondZoneCount = GetSecondZoneRoomCount();
-
-            currentZoneRooms = placedRooms
+            currentZoneRoomsList = placedRooms
                 .Skip(placedRooms.Count - secondZoneCount)
                 .ToList();
-
-            Debug.Log($"Вторая зона: {secondZoneCount} комнат, первая зона: {firstZoneCount} комнат");
         }
         else
         {
-            // Для первой зоны берем комнаты первой под-зоны
-            currentZoneRooms = placedRooms
+            currentZoneRoomsList = placedRooms
                 .Skip(placedRooms.Count - CountSubZoneRooms())
                 .ToList();
         }
 
-        // Кандидаты для ветвления - только из текущей под-зоны
         List<RoomData> branchCandidates = new List<RoomData>();
-        foreach (var room in currentZoneRooms)
+        foreach (var room in currentZoneRoomsList)
         {
             int connections = CountConnections(room);
             if (connections == 1 || connections == 2)
@@ -640,7 +633,7 @@ public class RoomPlacer
         {
             RoomData branchRoot = branchCandidates[attempts % branchCandidates.Count];
 
-            if (TryCreateSubZoneBranch(branchRoot, zonePrefabs, out int roomsCreated))
+            if (TryCreateSubZoneBranch(branchRoot, nonePrefabs, workbenchPrefabs, interactivePrefabs, out int roomsCreated))
             {
                 createdBranches++;
                 Debug.Log($"✓ Ветка под-зоны #{createdBranches}, создано комнат: {roomsCreated}");
@@ -652,23 +645,29 @@ public class RoomPlacer
         Debug.Log($"Создано веток под-зоны: {createdBranches}/{subZoneBranchCount}");
     }
 
-    private bool TryCreateSubZoneBranch(RoomData startRoom, List<RoomDataHolder> prefabs, out int roomsCreated)
+    private bool TryCreateSubZoneBranch(RoomData startRoom,
+        List<RoomDataHolder> nonePrefabs, List<RoomDataHolder> workbenchPrefabs,
+        List<RoomDataHolder> interactivePrefabs, out int roomsCreated)
     {
         roomsCreated = 0;
         RoomData currentRoom = startRoom;
 
         for (int depth = 0; depth < subZoneBranchLength; depth++)
         {
-            RoomData nextRoom;
+            RoomData nextRoom = null;
 
             currentZoneRooms++;
             if (Random.Range(1, roomCountSubZone) > roomCountSubZone - 2 - currentZoneRooms && canPlaceInteractive)
             {
-                nextRoom = PlaceRoomNearby(currentRoom, availableRoomInteractivePrefabs);
-                canPlaceInteractive = false;
-                workbenchPlace++;
+                nextRoom = PlaceRoomNearby(currentRoom, interactivePrefabs);
+                if (nextRoom != null)
+                {
+                    canPlaceInteractive = false;
+                    workbenchPlace++;
+                }
             }
-            else
+
+            if (nextRoom == null)
             {
                 if (workbenchPlace == roomsForWorkbench)
                 {
@@ -680,16 +679,8 @@ public class RoomPlacer
                     workbenchPlace++;
                 }
 
-                if (Random.Range(1, roomsForWorkbench + 1) > roomsForWorkbench - workbenchPlace && canPlaceWorkbench && currentWorkbenchZoneCount < workbenchZoneCount)
-                {
-                    nextRoom = PlaceRoomNearby(currentRoom, zoneWorkbenchPrefabs);
-                    currentWorkbenchZoneCount++;
-                    canPlaceWorkbench = false;
-                }
-                else
-                {
-                    nextRoom = PlaceRoomNearby(currentRoom, zoneNonePrefabs);
-                }
+                nextRoom = TryPlaceWorkbenchOrNormal(currentRoom, workbenchPrefabs, nonePrefabs,
+                    ref currentWorkbenchZoneCount, ref canPlaceWorkbench, workbenchZoneCount);
             }
 
             if (nextRoom == null)
@@ -737,12 +728,11 @@ public class RoomPlacer
     private RoomData PlaceRoomNearby(RoomData anchorRoom, List<RoomDataHolder> prefabs)
     {
         List<Direction> directions = new List<Direction>
-    {
-        Direction.North, Direction.South, Direction.East, Direction.West
-    };
+        {
+            Direction.North, Direction.South, Direction.East, Direction.West
+        };
         Shuffle(directions);
 
-        // Собираем ВСЕ возможные варианты
         List<(RoomData room, int distance, Vector2Int position)> possibleRooms = new List<(RoomData, int, Vector2Int)>();
 
         foreach (Direction dir in directions)
@@ -768,22 +758,21 @@ public class RoomPlacer
     }
 
     private bool WouldDirectlyCollide(RoomData newRoom)
-{
-    BoundsInt newBounds = GetRoomBounds(newRoom);
-    
-    foreach (var existingRoom in placedRooms)
     {
-        BoundsInt existingBounds = GetRoomBounds(existingRoom);
-        
-        // Прямое пересечение (без расширения границ)
-        if (BoundsIntersect(newBounds, existingBounds))
+        BoundsInt newBounds = GetRoomBounds(newRoom);
+
+        foreach (var existingRoom in placedRooms)
         {
-            return true;
+            BoundsInt existingBounds = GetRoomBounds(existingRoom);
+
+            if (BoundsIntersect(newBounds, existingBounds))
+            {
+                return true;
+            }
         }
+
+        return false;
     }
-    
-    return false;
-}
 
     private Vector2Int CalculatePosition(RoomData anchorRoom, Direction direction, int minDistance)
     {
@@ -823,9 +812,6 @@ public class RoomPlacer
         {
             occupiedTiles.Add(tile + room.WorldPosition);
         }
-
-        // НОВОЕ: регистрируем связи между тайлами внутри комнаты
-        GridManager.RegisterRoomConnections(room);
     }
 
     private BoundsInt GetRoomBounds(RoomData room)
