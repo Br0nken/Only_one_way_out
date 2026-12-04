@@ -254,11 +254,7 @@ public class LevelGeneratorCoordinator : MonoBehaviour
             Debug.Log("[LevelGen] Монстр инициализирован");
         }
 
-        // Инициализируем RoomVisibilityManager ПОСЛЕ всей генерации
-        if (RoomVisibilityManager.Instance != null)
-        {
-            RoomVisibilityManager.Instance.Initialize();
-        }
+        
     }
 
     private void SpawnRoomsInWorld()
@@ -275,10 +271,7 @@ public class LevelGeneratorCoordinator : MonoBehaviour
                 var roomObj = Instantiate(room.PrefabSource.gameObject, pos, Quaternion.identity);
                 room.RoomObject = roomObj;
 
-                if (RoomVisibilityManager.Instance != null)
-                {
-                    RoomVisibilityManager.Instance.RegisterRoom(roomObj);
-                }
+                
             }
         }
     }

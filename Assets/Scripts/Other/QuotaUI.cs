@@ -79,13 +79,15 @@ public class QuotaUI : MonoBehaviour
         {
             if (slot == null || slot.IsEmpty) continue;
 
-            var pickable = slot.Items[0] as PickableObject;
-            if (pickable == null) continue;
+            var itemData = slot.ItemData != null
+                ? slot.ItemData
+                : (slot.Items[0] as PickableObject)?.ItemData;
+            if (itemData == null) continue;
 
-            int value = pickable.ItemData.value;
+            int value = itemData.value;
             int count = slot.CurrentStack;
 
-            sb.AppendLine($"{pickable.ItemData.itemName} ({value}) x{count}");
+            sb.AppendLine($"{itemData.itemName} ({value}) x{count}");
 
             total += value * count;
         }

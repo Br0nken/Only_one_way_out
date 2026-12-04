@@ -609,10 +609,7 @@ public class CorridorConnector : MonoBehaviour
 
                 var corridorObj = Instantiate(prefab, pos, Quaternion.identity);
 
-                if (RoomVisibilityManager.Instance != null)
-                {
-                    RoomVisibilityManager.Instance.RegisterRoom(corridorObj);
-                }
+                
 
                 corridorObj.name = $"Corridor_{roomA.ZoneType}-{roomB.ZoneType}_{corridor.SegmentTypes[i]}_{i}";
                 spawnedCorridors.Add(corridorObj);

@@ -1,0 +1,105 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Only_one_way_out\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\player\\fovrenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player\\fovrenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\roomvisibilitymanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\roomvisibilitymanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\items\\pickableobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\items\\pickableobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\items\\interfaces.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\items\\interfaces.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\items\\inventoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\items\\inventoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FOVRenderer.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Player\\FOVRenderer.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Player\\FOVRenderer.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Player\\FOVRenderer.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Player\\FOVRenderer.cs",
+              "ViewState": "AgIAAMIAAAAAAAAAAAAwwNkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T11:23:34.573Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PickableObject.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Items\\PickableObject.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\PickableObject.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Items\\PickableObject.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Items\\PickableObject.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAA5wBoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T11:17:40.21Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Interfaces.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Items\\Interfaces.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\Interfaces.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Items\\Interfaces.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Items\\Interfaces.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T11:17:14.206Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "InventoryItem.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Items\\InventoryItem.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\InventoryItem.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Items\\InventoryItem.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Items\\InventoryItem.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAADwvy0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T11:16:47.842Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RoomVisibilityManager.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomVisibilityManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\RoomVisibilityManager.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomVisibilityManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\RoomVisibilityManager.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAUwFcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T11:08:11.05Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -58,17 +58,22 @@ public class InventoryUI : MonoBehaviour
     {
         for (int i = 0; i < _inventory.MaxSlots; i++)
         {
-            if (i < _inventory.Slots.Count && _inventory.Slots[i] != null && !_inventory.Slots[i].IsEmpty)
+            var slot = (i < _inventory.Slots.Count) ? _inventory.Slots[i] : null;
+            if (slot != null && !slot.IsEmpty)
             {
-                _slotIcons[i].sprite = _inventory.Slots[i].Items[0].Icon;
+                Sprite itemIcon = slot.ItemData != null
+                    ? slot.ItemData.icon
+                    : (slot.Items[0] != null ? slot.Items[0].Icon : null);
+
+                _slotIcons[i].sprite = itemIcon != null ? itemIcon : _placeholderIcon;
                 _slotIcons[i].enabled = true;
 
                 var countText = _slotsParent.GetChild(i).Find("Count").GetComponent<TMP_Text>();
-                countText.text = _inventory.Slots[i].CurrentStack > 1 ?
-                    _inventory.Slots[i].CurrentStack.ToString() : "";
+                countText.text = slot.CurrentStack > 1 ?
+                    slot.CurrentStack.ToString() : "";
 
                 var countBG = _slotsParent.GetChild(i).Find("Panel").GetComponent<Image>();
-                if (_inventory.Slots[i].CurrentStack > 1)
+                if (slot.CurrentStack > 1)
                 {
                     countBG.enabled = true;
                 }

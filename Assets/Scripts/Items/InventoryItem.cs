@@ -5,12 +5,17 @@ using System.Collections.Generic;
 public class InventoryItem
 {
     public List<IPickable> Items { get; private set; } = new List<IPickable>();
+    public ItemData ItemData { get; private set; }
     public int CurrentStack => Items.Count;
-    public int MaxStack => Items.Count > 0 ? Items[0].StackSize : 0;
+    public int MaxStack => ItemData != null ? ItemData.maxStackSize : (Items.Count > 0 ? Items[0].StackSize : 0);
     public bool IsEmpty => Items.Count == 0;
 
     public InventoryItem(IPickable item)
     {
+        if (item is PickableObject pickable)
+        {
+            ItemData = pickable.ItemData;
+        }
         Items.Add(item);
     }
 
@@ -18,19 +23,25 @@ public class InventoryItem
     {
         if (IsEmpty) return false;
 
-        var thisPickable = Items[0] as PickableObject;
         var otherPickable = other as PickableObject;
+        ItemData currentData = ItemData != null ? ItemData : (Items[0] as PickableObject)?.ItemData;
 
-        return thisPickable != null &&
+        return currentData != null &&
                otherPickable != null &&
-               Items[0].IsStackable &&
-               thisPickable.ItemData == otherPickable.ItemData &&
+               currentData.isStackable &&
+               currentData == otherPickable.ItemData &&
                CurrentStack < MaxStack;
     }
 
     public bool TryAddToStack(IPickable item)
     {
         if (!CanStackWith(item)) return false;
+
+        if (ItemData == null && item is PickableObject pickable)
+        {
+            ItemData = pickable.ItemData;
+        }
+
         Items.Add(item);
         return true;
     }
@@ -41,6 +52,12 @@ public class InventoryItem
 
         var item = Items[Items.Count - 1];
         Items.RemoveAt(Items.Count - 1);
+
+        if (Items.Count == 0)
+        {
+            ItemData = null;
+        }
+
         return item;
     }
 }
