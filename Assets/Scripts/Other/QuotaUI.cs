@@ -21,7 +21,7 @@ public class QuotaUI : MonoBehaviour
     public bool IsOpened => panel.activeInHierarchy;
 
     private PlayerManager currentPlayer;
-    private bool wasPausedBefore; // Запоминаем была ли пауза
+    private bool wasPausedBefore;
 
     private void Awake()
     {
@@ -34,7 +34,6 @@ public class QuotaUI : MonoBehaviour
         currentPlayer = player;
         panel.SetActive(true);
 
-        // Запоминаем было ли меню паузы открыто
         wasPausedBefore = PauseManager.Instance != null && PauseManager.Instance.IsPaused;
 
         player.playerUI.HideUIBars();
@@ -79,15 +78,13 @@ public class QuotaUI : MonoBehaviour
         {
             if (slot == null || slot.IsEmpty) continue;
 
-            var itemData = slot.ItemData != null
-                ? slot.ItemData
-                : (slot.Items[0] as PickableObject)?.ItemData;
-            if (itemData == null) continue;
+            var pickable = slot.Items[0] as PickableObject;
+            if (pickable == null) continue;
 
-            int value = itemData.value;
+            int value = pickable.ItemData.value;
             int count = slot.CurrentStack;
 
-            sb.AppendLine($"{itemData.itemName} ({value}) x{count}");
+            sb.AppendLine($"{pickable.ItemData.itemName} ({value}) x{count}");
 
             total += value * count;
         }

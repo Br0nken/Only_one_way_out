@@ -58,12 +58,12 @@ public class CorridorConnector : MonoBehaviour
                     blocked.Add(tile);
                 }
 
-                Debug.Log($"Успешно соединены комнаты: {roomA.WorldPosition} -> {roomB.WorldPosition}, " +
+                LevelGenLog.Log($"Успешно соединены комнаты: {roomA.WorldPosition} -> {roomB.WorldPosition}, " +
                          $"путь из {corridor.Path.Count} тайлов");
             }
             else
             {
-                Debug.LogWarning($"Не удалось соединить комнаты в позициях {roomA.WorldPosition} и {roomB.WorldPosition}");
+                LevelGenLog.Warn($"Не удалось соединить комнаты в позициях {roomA.WorldPosition} и {roomB.WorldPosition}");
             }
         }
 
@@ -598,7 +598,7 @@ public class CorridorConnector : MonoBehaviour
 
                 if (prefab == null)
                 {
-                    Debug.LogWarning($"Не найден префаб для типа {corridor.SegmentTypes[i]}, зоны: {roomA.ZoneType}-{roomB.ZoneType}");
+                    LevelGenLog.Warn($"Не найден префаб для типа {corridor.SegmentTypes[i]}, зоны: {roomA.ZoneType}-{roomB.ZoneType}");
                     continue;
                 }
 
@@ -609,14 +609,17 @@ public class CorridorConnector : MonoBehaviour
 
                 var corridorObj = Instantiate(prefab, pos, Quaternion.identity);
 
-                
+                if (RoomVisibilityManager.Instance != null)
+                {
+                    RoomVisibilityManager.Instance.RegisterRoom(corridorObj);
+                }
 
                 corridorObj.name = $"Corridor_{roomA.ZoneType}-{roomB.ZoneType}_{corridor.SegmentTypes[i]}_{i}";
                 spawnedCorridors.Add(corridorObj);
             }
         }
 
-        Debug.Log($"Создано {spawnedCorridors.Count} сегментов коридоров");
+        LevelGenLog.Log($"Создано {spawnedCorridors.Count} сегментов коридоров");
     }
 
     public void SpawnWallRemovers(List<RoomData> rooms)
@@ -666,7 +669,7 @@ public class CorridorConnector : MonoBehaviour
             {
                 hit.gameObject.isStatic = false;
                 Destroy(hit.gameObject);
-                Debug.Log($"Удалена стена {hit.name} с тегом {tag} на позиции {hit.transform.position}");
+                LevelGenLog.Log($"Удалена стена {hit.name} с тегом {tag} на позиции {hit.transform.position}");
             }
         }
     }

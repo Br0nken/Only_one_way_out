@@ -1,118 +1,104 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class LevelGeneratorCoordinator : MonoBehaviour
 {
-    [Header("Префабы комнат")]
+    [Header("РџСЂРµС„Р°Р±С‹ РєРѕРјРЅР°С‚")]
     public List<RoomDataHolder> RoomPrefabs;
 
-    [Header("Компоненты генерации")]
+    [Header("РљРѕРјРїРѕРЅРµРЅС‚С‹ РіРµРЅРµСЂР°С†РёРё")]
     public RoomPlacer roomPlacer;
     public CorridorConnector corridorConnector;
     public LevelDebugGizmos debugGizmos;
 
-    [Header("Настройки")]
+    [Header("РќР°СЃС‚СЂРѕР№РєРё")]
     public int MainBranchCount = 5;
     public int BranchCount = 3;
     public int BranchLength = 2;
     public int MicroBranchCount = 2;
     public int MicroBranchLength = 2;
 
-    [Header("Под-зоны")]
+    [Header("РџРѕРґ-Р·РѕРЅС‹")]
     public int SubZoneMainCount = 4;
     public int SubZoneBranchCount = 3;
     public int SubZoneBranchLength = 2;
+
+    [Header("Р—Р°РіСЂСѓР·РєР°")]
+    [Tooltip("Р Р°Р·РЅРѕСЃРёС‚СЊ РіРµРЅРµСЂР°С†РёСЋ РїРѕ РєР°РґСЂР°Рј, С‡С‚РѕР±С‹ РїРµСЂРІС‹Р№ РєР°РґСЂ СЃС†РµРЅС‹ РЅРµ Р¶РґР°Р» РІРµСЃСЊ СѓСЂРѕРІРµРЅСЊ")]
+    public bool SpreadOverFrames = true;
+    [Tooltip("РЎРєРѕР»СЊРєРѕ РјРёР»Р»РёСЃРµРєСѓРЅРґ РіРµРЅРµСЂР°С†РёРё РґРѕРїСѓСЃРєР°РµС‚СЃСЏ Р·Р° РѕРґРёРЅ РєР°РґСЂ")]
+    public float FrameBudgetMs = 8f;
+    [Tooltip("РќРµ 0 = С„РёРєСЃРёСЂСѓРµС‚ Random. Р”Р»СЏ СЃСЂР°РІРЅРµРЅРёСЏ РІРµСЂСЃРёР№ РёСЃРїРѕР»СЊР·СѓР№С‚Рµ РІРјРµСЃС‚Рµ СЃ SpreadOverFrames = false")]
+    public int DebugSeed = 0;
 
     public LootManager lootManager;
     public List<RoomData> GeneratedRooms { get; private set; }
     public List<CorridorData> GeneratedCorridors { get; private set; }
 
+    /// <summary>true, РєРѕРіРґР° СѓСЂРѕРІРµРЅСЊ РїРѕР»РЅРѕСЃС‚СЊСЋ СЃРіРµРЅРµСЂРёСЂРѕРІР°РЅ Рё РІСЃРµ СЃРёСЃС‚РµРјС‹ РёРЅРёС†РёР°Р»РёР·РёСЂРѕРІР°РЅС‹.</summary>
+    public bool IsReady { get; private set; }
+    public event System.Action OnLevelGenerated;
+
     public static LevelGeneratorCoordinator Instance;
+
+    /// <summary>true, РїРѕРєР° РєРѕРѕСЂРґРёРЅР°С‚РѕСЂ СЃСѓС‰РµСЃС‚РІСѓРµС‚ Рё СѓСЂРѕРІРµРЅСЊ РµС‰С‘ РЅРµ РіРѕС‚РѕРІ. Р”Р»СЏ Р·Р°С‰РёС‚С‹ РІ Update РґСЂСѓРіРёС… СЃРєСЂРёРїС‚РѕРІ.</summary>
+    public static bool IsLevelLoading => Instance != null && !Instance.IsReady;
+
+    private float _sliceStart;
 
     private void Awake()
     {
         Instance = this;
     }
 
-    void Start()
+    private IEnumerator Start()
+    {
+        yield return GenerateCompleteLevelRoutine(SpreadOverFrames);
+    }
+
+    /// <summary>РЎРёРЅС…СЂРѕРЅРЅР°СЏ РіРµРЅРµСЂР°С†РёСЏ С†РµР»РёРєРѕРј, РєР°Рє Р±С‹Р»Рѕ СЂР°РЅСЊС€Рµ.</summary>
+    public void GenerateCompleteLevel()
+    {
+        var routine = GenerateCompleteLevelRoutine(false);
+        while (routine.MoveNext()) { }
+    }
+
+    public void Regenerate()
     {
         GenerateCompleteLevel();
     }
 
-    public void GenerateCompleteLevel()
+    /// <summary>РџРµСЂРµРіРµРЅРµСЂР°С†РёСЏ СЃ СЂР°Р·РЅРµСЃРµРЅРёРµРј РїРѕ РєР°РґСЂР°Рј.</summary>
+    public Coroutine RegenerateOverFrames()
     {
-        Debug.Log("=== НАЧАЛО ГЕНЕРАЦИИ УРОВНЯ ===");
+        return StartCoroutine(GenerateCompleteLevelRoutine(true));
+    }
+
+    private void BeginSlice()
+    {
+        _sliceStart = Time.realtimeSinceStartup;
+    }
+
+    private bool OverBudget()
+    {
+        return (Time.realtimeSinceStartup - _sliceStart) * 1000f >= FrameBudgetMs;
+    }
+
+    private IEnumerator GenerateCompleteLevelRoutine(bool spread)
+    {
+        IsReady = false;
+        if (DebugSeed != 0) Random.InitState(DebugSeed);
+        BeginSlice();
+
+        LevelGenLog.Log("=== РќРђР§РђР›Рћ Р“Р•РќР•Р РђР¦РР РЈР РћР’РќРЇ ===");
 
         if (corridorConnector == null) corridorConnector = GetComponent<CorridorConnector>();
 
-        // Шаг 1: Очистка предыдущего состояния
+        // РЁР°Рі 1: РћС‡РёСЃС‚РєР° РїСЂРµРґС‹РґСѓС‰РµРіРѕ СЃРѕСЃС‚РѕСЏРЅРёСЏ
         ClearPreviousLevel();
 
-        // Шаг 2: Генерация расположения комнат
-        GeneratedRooms = GenerateRoomLayout();
-
-        // Шаг 3: Регистрация комнат в GridManager
-        RegisterRoomsInGrid();
-
-        // Шаг 4: Построение коридоров между комнатами
-        GeneratedCorridors = BuildCorridors();
-
-        // Шаг 5: Регистрация коридоров в GridManager
-        RegisterCorridorsInGrid();
-
-        // Шаг 6: ВАЖНЕЙШИЙ ШАГ - регистрация всех соединений до спавна объектов
-        RegisterAllConnections();
-
-        // Шаг 7: Построение графа комнат для навигации
-        BuildRoomGraph();
-
-        // Шаг 8: Спавн всех объектов в мире
-        SpawnAllObjects();
-
-        // Шаг 9: Инициализация игровых систем
-        InitializeGameSystems();
-
-        Debug.Log($"=== УРОВЕНЬ СГЕНЕРИРОВАН: {GeneratedRooms.Count} комнат, {GeneratedCorridors.Count} коридоров ===");
-    }
-
-    private void ClearPreviousLevel()
-    {
-        // Очищаем кэш поиска пути
-        if (MonsterPathfinder.Instance != null)
-        {
-            MonsterPathfinder.Instance.ClearCache();
-        }
-
-        // Очищаем граф комнат
-        if (RoomGraph.Instance != null)
-        {
-            RoomGraph.Instance.Clear();
-        }
-
-        // Очищаем старые объекты
-        if (corridorConnector != null)
-        {
-            corridorConnector.ClearAllSpawnedObjects();
-        }
-
-        // Уничтожаем старые комнаты
-        if (GeneratedRooms != null)
-        {
-            foreach (var room in GeneratedRooms)
-            {
-                if (room.RoomObject != null)
-                {
-                    Destroy(room.RoomObject);
-                }
-            }
-        }
-
-        // Очищаем грид
-        GridManager.ClearGrid();
-    }
-
-    private List<RoomData> GenerateRoomLayout()
-    {
+        // РЁР°Рі 2: Р“РµРЅРµСЂР°С†РёСЏ СЂР°СЃРїРѕР»РѕР¶РµРЅРёСЏ РєРѕРјРЅР°С‚ (РґРѕ 100 РїРѕРїС‹С‚РѕРє; РјРµР¶РґСѓ РїРѕРїС‹С‚РєР°РјРё РѕС‚РґР°С‘Рј РєР°РґСЂ)
         int expectedRoomCount = MainBranchCount + BranchCount * BranchLength +
                        MicroBranchCount * MicroBranchLength +
                        2 * (SubZoneMainCount + SubZoneBranchCount * SubZoneBranchLength) +
@@ -138,21 +124,136 @@ public class LevelGeneratorCoordinator : MonoBehaviour
 
             if (placer.placedRooms.Count == expectedRoomCount)
             {
-                Debug.Log($"Успешная генерация с попытки {attempt + 1}");
+                LevelGenLog.Log($"РЈСЃРїРµС€РЅР°СЏ РіРµРЅРµСЂР°С†РёСЏ СЃ РїРѕРїС‹С‚РєРё {attempt + 1}");
                 break;
             }
 
-            Debug.Log($"Попытка {attempt + 1}: создано {placer.placedRooms.Count} из {expectedRoomCount} комнат");
+            LevelGenLog.Log($"РџРѕРїС‹С‚РєР° {attempt + 1}: СЃРѕР·РґР°РЅРѕ {placer.placedRooms.Count} РёР· {expectedRoomCount} РєРѕРјРЅР°С‚");
+
+            if (spread && OverBudget()) { yield return null; BeginSlice(); }
         }
 
         if (placer == null || placer.placedRooms.Count != expectedRoomCount)
         {
-            Debug.LogError("Не удалось сгенерировать нужное количество комнат!");
-            return placer?.placedRooms ?? new List<RoomData>();
+            Debug.LogError("РќРµ СѓРґР°Р»РѕСЃСЊ СЃРіРµРЅРµСЂРёСЂРѕРІР°С‚СЊ РЅСѓР¶РЅРѕРµ РєРѕР»РёС‡РµСЃС‚РІРѕ РєРѕРјРЅР°С‚!");
+            GeneratedRooms = placer?.placedRooms ?? new List<RoomData>();
+            GeneratedCorridors = new List<CorridorData>();
+            yield break; // IsReady РѕСЃС‚Р°С‘С‚СЃСЏ false: СѓСЂРѕРІРµРЅСЊ РЅРµРїСЂРёРіРѕРґРµРЅ
+        }
+        else
+        {
+            roomPlacer = placer;
+            GeneratedRooms = placer.placedRooms;
         }
 
-        roomPlacer = placer;
-        return placer.placedRooms;
+        if (spread && OverBudget()) { yield return null; BeginSlice(); }
+
+        // РЁР°Рі 3: Р РµРіРёСЃС‚СЂР°С†РёСЏ РєРѕРјРЅР°С‚ РІ GridManager
+        RegisterRoomsInGrid();
+
+        // РЁР°Рі 4: РџРѕСЃС‚СЂРѕРµРЅРёРµ РєРѕСЂРёРґРѕСЂРѕРІ РјРµР¶РґСѓ РєРѕРјРЅР°С‚Р°РјРё
+        GeneratedCorridors = BuildCorridors();
+
+        // РЁР°Рі 5: Р РµРіРёСЃС‚СЂР°С†РёСЏ РєРѕСЂРёРґРѕСЂРѕРІ РІ GridManager
+        RegisterCorridorsInGrid();
+
+        // РЁР°Рі 6: Р’РђР–РќР•Р™РЁРР™ РЁРђР“ - СЂРµРіРёСЃС‚СЂР°С†РёСЏ РІСЃРµС… СЃРѕРµРґРёРЅРµРЅРёР№ РґРѕ СЃРїР°РІРЅР° РѕР±СЉРµРєС‚РѕРІ
+        RegisterAllConnections();
+
+        // РЁР°Рі 7: РџРѕСЃС‚СЂРѕРµРЅРёРµ РіСЂР°С„Р° РєРѕРјРЅР°С‚ РґР»СЏ РЅР°РІРёРіР°С†РёРё
+        BuildRoomGraph();
+
+        if (spread && OverBudget()) { yield return null; BeginSlice(); }
+
+        // РЁР°Рі 8: РЎРїР°РІРЅ РІСЃРµС… РѕР±СЉРµРєС‚РѕРІ РІ РјРёСЂРµ
+        foreach (var room in GeneratedRooms)
+        {
+            if (room.PrefabSource != null)
+            {
+                Vector3 pos = new Vector3(
+                    room.WorldPosition.x * corridorConnector.TileWorldSize,
+                    room.WorldPosition.y * corridorConnector.TileWorldSize,
+                    0f);
+
+                var roomObj = Instantiate(room.PrefabSource.gameObject, pos, Quaternion.identity);
+                room.RoomObject = roomObj;
+
+                if (RoomVisibilityManager.Instance != null)
+                {
+                    RoomVisibilityManager.Instance.RegisterRoom(roomObj);
+                }
+            }
+
+            if (spread && OverBudget()) { yield return null; BeginSlice(); }
+        }
+
+        corridorConnector.SpawnCorridorPrefabs(GeneratedCorridors, roomPlacer.roomPairsToConnect);
+        if (spread && OverBudget()) { yield return null; BeginSlice(); }
+
+        corridorConnector.SpawnWallRemovers(GeneratedRooms);
+        if (spread && OverBudget()) { yield return null; BeginSlice(); }
+
+        if (lootManager != null)
+        {
+            lootManager.GenerateLoot(GeneratedRooms);
+        }
+        if (spread && OverBudget()) { yield return null; BeginSlice(); }
+
+        if (MinimapManager.Instance != null)
+        {
+            MinimapManager.Instance.Generate(
+                GeneratedRooms,
+                GeneratedCorridors,
+                corridorConnector.TileWorldSize
+            );
+        }
+
+        LevelGenLog.Log("[LevelGen] Р’СЃРµ РѕР±СЉРµРєС‚С‹ СЃРѕР·РґР°РЅС‹");
+
+        if (spread && OverBudget()) { yield return null; BeginSlice(); }
+
+        // РЁР°Рі 9: РРЅРёС†РёР°Р»РёР·Р°С†РёСЏ РёРіСЂРѕРІС‹С… СЃРёСЃС‚РµРј
+        InitializeGameSystems();
+
+        IsReady = true;
+        LevelGenLog.Log($"=== РЈР РћР’Р•РќР¬ РЎР“Р•РќР•Р РР РћР’РђРќ: {GeneratedRooms.Count} РєРѕРјРЅР°С‚, {GeneratedCorridors.Count} РєРѕСЂРёРґРѕСЂРѕРІ ===");
+        OnLevelGenerated?.Invoke();
+    }
+
+    private void ClearPreviousLevel()
+    {
+        // РћС‡РёС‰Р°РµРј РєСЌС€ РїРѕРёСЃРєР° РїСѓС‚Рё
+        if (MonsterPathfinder.Instance != null)
+        {
+            MonsterPathfinder.Instance.ClearCache();
+        }
+
+        // РћС‡РёС‰Р°РµРј РіСЂР°С„ РєРѕРјРЅР°С‚
+        if (RoomGraph.Instance != null)
+        {
+            RoomGraph.Instance.Clear();
+        }
+
+        // РћС‡РёС‰Р°РµРј СЃС‚Р°СЂС‹Рµ РѕР±СЉРµРєС‚С‹
+        if (corridorConnector != null)
+        {
+            corridorConnector.ClearAllSpawnedObjects();
+        }
+
+        // РЈРЅРёС‡С‚РѕР¶Р°РµРј СЃС‚Р°СЂС‹Рµ РєРѕРјРЅР°С‚С‹
+        if (GeneratedRooms != null)
+        {
+            foreach (var room in GeneratedRooms)
+            {
+                if (room.RoomObject != null)
+                {
+                    Destroy(room.RoomObject);
+                }
+            }
+        }
+
+        // РћС‡РёС‰Р°РµРј РіСЂРёРґ
+        GridManager.ClearGrid();
     }
 
     private void RegisterRoomsInGrid()
@@ -161,7 +262,7 @@ public class LevelGeneratorCoordinator : MonoBehaviour
         {
             GridManager.RegisterRoom(room);
         }
-        Debug.Log($"[LevelGen] Зарегистрировано {GeneratedRooms.Count} комнат в GridManager");
+        LevelGenLog.Log($"[LevelGen] Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅРѕ {GeneratedRooms.Count} РєРѕРјРЅР°С‚ РІ GridManager");
     }
 
     private List<CorridorData> BuildCorridors()
@@ -180,7 +281,7 @@ public class LevelGeneratorCoordinator : MonoBehaviour
             occupiedTiles
         );
 
-        Debug.Log($"[LevelGen] Построено {corridors.Count} коридоров");
+        LevelGenLog.Log($"[LevelGen] РџРѕСЃС‚СЂРѕРµРЅРѕ {corridors.Count} РєРѕСЂРёРґРѕСЂРѕРІ");
         return corridors;
     }
 
@@ -190,18 +291,18 @@ public class LevelGeneratorCoordinator : MonoBehaviour
         {
             GridManager.RegisterCorridor(corridor);
         }
-        Debug.Log($"[LevelGen] Зарегистрировано {GeneratedCorridors.Count} коридоров в GridManager");
+        LevelGenLog.Log($"[LevelGen] Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅРѕ {GeneratedCorridors.Count} РєРѕСЂРёРґРѕСЂРѕРІ РІ GridManager");
     }
 
     private void RegisterAllConnections()
     {
-        // КРИТИЧЕСКИЙ ШАГ: регистрируем все соединения между тайлами
+        // РљР РРўРР§Р•РЎРљРР™ РЁРђР“: СЂРµРіРёСЃС‚СЂРёСЂСѓРµРј РІСЃРµ СЃРѕРµРґРёРЅРµРЅРёСЏ РјРµР¶РґСѓ С‚Р°Р№Р»Р°РјРё
         GridManager.AutoRegisterAllConnections(GeneratedRooms, GeneratedCorridors);
 
-        // Выводим статистику для отладки
+        // РЎС‚Р°С‚РёСЃС‚РёРєР° РґР»СЏ РѕС‚Р»Р°РґРєРё (РІС‹СЂРµР·Р°РµС‚СЃСЏ Р±РµР· LEVELGEN_LOGS)
         GridManager.DebugPrintConnections();
 
-        Debug.Log($"[LevelGen] Все соединения зарегистрированы. Всего соединений: {GridManager.TileConnections.Count}");
+        LevelGenLog.Log($"[LevelGen] Р’СЃРµ СЃРѕРµРґРёРЅРµРЅРёСЏ Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅС‹. Р’СЃРµРіРѕ СЃРѕРµРґРёРЅРµРЅРёР№: {GridManager.TileConnections.Count}");
     }
 
     private void BuildRoomGraph()
@@ -209,70 +310,25 @@ public class LevelGeneratorCoordinator : MonoBehaviour
         if (RoomGraph.Instance != null)
         {
             RoomGraph.Instance.BuildGraph(GeneratedRooms, roomPlacer.roomPairsToConnect);
-            Debug.Log("[LevelGen] Граф комнат построен");
+            LevelGenLog.Log("[LevelGen] Р“СЂР°С„ РєРѕРјРЅР°С‚ РїРѕСЃС‚СЂРѕРµРЅ");
         }
-    }
-
-    private void SpawnAllObjects()
-    {
-        // Спавним комнаты
-        SpawnRoomsInWorld();
-
-        // Спавним коридоры
-        corridorConnector.SpawnCorridorPrefabs(GeneratedCorridors, roomPlacer.roomPairsToConnect);
-
-        // Спавним удалители стен
-        corridorConnector.SpawnWallRemovers(GeneratedRooms);
-
-        // Генерируем лут
-        if (lootManager != null)
-        {
-            lootManager.GenerateLoot(GeneratedRooms);
-        }
-
-        if (MinimapManager.Instance != null)
-        {
-            MinimapManager.Instance.Generate(
-                GeneratedRooms,
-                GeneratedCorridors,
-                corridorConnector.TileWorldSize
-            );
-        }
-
-        Debug.Log("[LevelGen] Все объекты созданы");
     }
 
     private void InitializeGameSystems()
     {
-        // Регистрируем комнаты для Day/Night цикла
+        // Р РµРіРёСЃС‚СЂРёСЂСѓРµРј РєРѕРјРЅР°С‚С‹ РґР»СЏ Day/Night С†РёРєР»Р°
         RegisterRoomsToDayNight();
 
-        // Инициализируем монстра (теперь все соединения уже зарегистрированы)
+        // РРЅРёС†РёР°Р»РёР·РёСЂСѓРµРј РјРѕРЅСЃС‚СЂР° (С‚РµРїРµСЂСЊ РІСЃРµ СЃРѕРµРґРёРЅРµРЅРёСЏ СѓР¶Рµ Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅС‹)
         if (MonsterManager.Instance != null)
         {
             MonsterManager.Instance.SetGeneratedRooms(GeneratedRooms);
-            Debug.Log("[LevelGen] Монстр инициализирован");
+            LevelGenLog.Log("[LevelGen] РњРѕРЅСЃС‚СЂ РёРЅРёС†РёР°Р»РёР·РёСЂРѕРІР°РЅ");
         }
 
-        
-    }
-
-    private void SpawnRoomsInWorld()
-    {
-        foreach (var room in GeneratedRooms)
+        if (RoomVisibilityManager.Instance != null)
         {
-            if (room.PrefabSource != null)
-            {
-                Vector3 pos = new Vector3(
-                    room.WorldPosition.x * corridorConnector.TileWorldSize,
-                    room.WorldPosition.y * corridorConnector.TileWorldSize,
-                    0f);
-
-                var roomObj = Instantiate(room.PrefabSource.gameObject, pos, Quaternion.identity);
-                room.RoomObject = roomObj;
-
-                
-            }
+            RoomVisibilityManager.Instance.Initialize();
         }
     }
 
@@ -297,9 +353,9 @@ public class LevelGeneratorCoordinator : MonoBehaviour
         DayNightCycle.Instance.RegisterRooms(holders);
     }
 
-    // ========== ПРИНУДИТЕЛЬНОЕ УДАЛЕНИЕ СТЕН ==========
+    // ========== РџР РРќРЈР”РРўР•Р›Р¬РќРћР• РЈР”РђР›Р•РќРР• РЎРўР•Рќ ==========
 
-    // Вызывается из RoomVisibilityManager при активации комнаты
+    // Р’С‹Р·С‹РІР°РµС‚СЃСЏ РёР· RoomVisibilityManager РїСЂРё Р°РєС‚РёРІР°С†РёРё РєРѕРјРЅР°С‚С‹
     public void ForceRemoveWallsInRoom(GameObject room)
     {
         if (room == null) return;
@@ -307,12 +363,12 @@ public class LevelGeneratorCoordinator : MonoBehaviour
         StartCoroutine(ForceRemoveWallsCoroutine(room));
     }
 
-    private System.Collections.IEnumerator ForceRemoveWallsCoroutine(GameObject room)
+    private IEnumerator ForceRemoveWallsCoroutine(GameObject room)
     {
-        // Ждём кадр, чтобы физика обновилась после активации
+        // Р–РґС‘Рј РєР°РґСЂ, С‡С‚РѕР±С‹ С„РёР·РёРєР° РѕР±РЅРѕРІРёР»Р°СЃСЊ РїРѕСЃР»Рµ Р°РєС‚РёРІР°С†РёРё
         yield return new WaitForFixedUpdate();
 
-        // Находим все ConnectionPoint этой комнаты через RoomData
+        // РќР°С…РѕРґРёРј РІСЃРµ ConnectionPoint СЌС‚РѕР№ РєРѕРјРЅР°С‚С‹ С‡РµСЂРµР· RoomData
         RoomData roomData = GetRoomDataForObject(room);
         if (roomData == null) yield break;
 
@@ -325,7 +381,7 @@ public class LevelGeneratorCoordinator : MonoBehaviour
                 Vector2Int exitWorldPos = roomData.WorldPosition + conn.LocalPosition;
                 Vector2Int directionOffset = DirectionUtils.ToVector2Int(conn.Direction);
 
-                // Основной удалитель стен
+                // РћСЃРЅРѕРІРЅРѕР№ СѓРґР°Р»РёС‚РµР»СЊ СЃС‚РµРЅ
                 Vector3 wallCheckPos = new Vector3(
                     (exitWorldPos.x + directionOffset.x * 0.2f) * tileSize,
                     (exitWorldPos.y + directionOffset.y * 0.2f) * tileSize,
@@ -333,7 +389,7 @@ public class LevelGeneratorCoordinator : MonoBehaviour
 
                 ForceRemoveWallsAt(wallCheckPos, new Vector2(1f, 1f), "Wall");
 
-                // Дополнительный удалитель препятствий
+                // Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Р№ СѓРґР°Р»РёС‚РµР»СЊ РїСЂРµРїСЏС‚СЃС‚РІРёР№
                 Vector3 extraCheckPos = new Vector3(
                     (exitWorldPos.x + directionOffset.x * 0.3f) * tileSize,
                     (exitWorldPos.y + directionOffset.y * 0.3f) * tileSize,
@@ -360,7 +416,7 @@ public class LevelGeneratorCoordinator : MonoBehaviour
             {
                 hit.gameObject.isStatic = false;
                 Destroy(hit.gameObject);
-                Debug.Log($"[ForceRemove] Удалена стена {hit.name} с тегом {tag} на позиции {hit.transform.position}");
+                LevelGenLog.Log($"[ForceRemove] РЈРґР°Р»РµРЅР° СЃС‚РµРЅР° {hit.name} СЃ С‚РµРіРѕРј {tag} РЅР° РїРѕР·РёС†РёРё {hit.transform.position}");
             }
         }
     }
@@ -375,10 +431,5 @@ public class LevelGeneratorCoordinator : MonoBehaviour
                 return room;
         }
         return null;
-    }
-
-    public void Regenerate()
-    {
-        GenerateCompleteLevel();
     }
 }

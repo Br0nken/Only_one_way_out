@@ -39,6 +39,9 @@ public class DayNightCycle : MonoBehaviour
 
     private void Update()
     {
+        // Таймер суток стартует только когда уровень готов
+        if (LevelGeneratorCoordinator.IsLevelLoading) return;
+
         if (GameManager.Instance == null) return;
         if (GameManager.Instance.State != GameState.Playing)
             return;

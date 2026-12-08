@@ -28,6 +28,8 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        if (LevelGeneratorCoordinator.IsLevelLoading) { _horizontal = 0f; _vertical = 0f; return; }
+
         _horizontal = Input.GetAxisRaw("Horizontal");
         _vertical = Input.GetAxisRaw("Vertical");
 

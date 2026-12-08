@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 
 public class Inventory : MonoBehaviour
 {
@@ -22,19 +24,6 @@ public class Inventory : MonoBehaviour
     private void Start()
     {
         _playerManager = GetComponent<PlayerManager>();
-    }
-
-    private ItemData GetSlotItemData(InventoryItem slot)
-    {
-        if (slot == null || slot.IsEmpty) return null;
-        if (slot.ItemData != null) return slot.ItemData;
-
-        if (slot.Items != null && slot.Items.Count > 0 && slot.Items[0] is PickableObject pickable && pickable != null)
-        {
-            return pickable.ItemData;
-        }
-
-        return null;
     }
 
     public bool TryAdd(IPickable item, int preferredSlot = -1)
@@ -78,56 +67,19 @@ public class Inventory : MonoBehaviour
 
     public void Remove(int slotIndex)
     {
-        if (slotIndex < 0 || slotIndex >= Slots.Count || Slots[slotIndex] == null)
-        {
-            Debug.LogWarning($"[DropDebug] Remove прерван: slotIndex={slotIndex}, слот null или вне диапазона");
-            return;
-        }
+        if (slotIndex < 0 || slotIndex >= Slots.Count || Slots[slotIndex] == null) return;
 
-        var slot = Slots[slotIndex];
-        var dataBeforeRemove = slot.ItemData;
-        int countBeforeRemove = slot.CurrentStack;
-
-        var item = slot.RemoveFromStack();
-
-        Debug.Log($"[DropDebug] Slot={slotIndex} | до Remove: count={countBeforeRemove}, data={(dataBeforeRemove != null ? dataBeforeRemove.name : "NULL")} | после Remove: count={slot.CurrentStack}, data={(slot.ItemData != null ? slot.ItemData.name : "NULL")} | item={(item != null ? item.GetType().Name : "NULL")}");
-
+        var item = Slots[slotIndex].RemoveFromStack();
         if (item != null)
         {
-            if (item is PickableObject pickable)
-            {
-                bool isUnityNull = (pickable == null);
-                Debug.Log($"[DropDebug] ¬етка PickableObject: isUnityNull={isUnityNull}, dataBeforeRemove={(dataBeforeRemove != null ? dataBeforeRemove.name : "NULL")}");
-
-                if (!isUnityNull)
-                {
-                    pickable.OnDrop(_playerManager);
-                }
-                else if (dataBeforeRemove != null)
-                {
-                    PickableObject.SpawnByItemData(dataBeforeRemove, _playerManager);
-                }
-                else
-                {
-                    Debug.LogWarning("[DropDebug] pickable == null и dataBeforeRemove == null Ч спавн невозможен");
-                }
-            }
-            else
-            {
-                Debug.Log($"[DropDebug] ¬етка IPickable (не PickableObject): {item.GetType().Name}.OnDrop()");
-                item.OnDrop(_playerManager);
-            }
-
-            if (_playerManager != null && _playerManager.audioSource != null && _drop != null)
-            {
-                _playerManager.audioSource.clip = _drop;
-                _playerManager.audioSource.Play();
-            }
-
+            item.OnDrop(_playerManager);
+            AudioSource _audioSourse = _playerManager.audioSource;
+            _audioSourse.clip = _drop;
+            _audioSourse.Play();
             _playerManager.inventoryUI.UpdateUI();
         }
 
-        if (slot.IsEmpty)
+        if (Slots[slotIndex].IsEmpty)
         {
             Slots[slotIndex] = null;
             _playerManager.inventoryUI.UpdateUI();
@@ -155,15 +107,13 @@ public class Inventory : MonoBehaviour
 
     public bool HasItems(ItemData itemData, int requiredCount)
     {
-        if (itemData == null || requiredCount <= 0) return false;
-
         int totalCount = 0;
         foreach (var slot in Slots)
         {
             if (slot != null && !slot.IsEmpty)
             {
-                ItemData slotData = GetSlotItemData(slot);
-                if (slotData == itemData)
+                var pickable = slot.Items[0] as PickableObject;
+                if (pickable != null && pickable.ItemData == itemData)
                 {
                     totalCount += slot.CurrentStack;
                 }
@@ -174,16 +124,15 @@ public class Inventory : MonoBehaviour
 
     public void RemoveItems(ItemData itemData, int countToRemove)
     {
-        if (itemData == null || countToRemove <= 0) return;
-
         int remainingToRemove = countToRemove;
 
         for (int i = 0; i < Slots.Count; i++)
         {
+            _playerManager.inventoryUI.UpdateUI();
             if (Slots[i] == null || Slots[i].IsEmpty) continue;
 
-            ItemData slotData = GetSlotItemData(Slots[i]);
-            if (slotData == itemData)
+            var pickable = Slots[i].Items[0] as PickableObject;
+            if (pickable != null && pickable.ItemData == itemData)
             {
                 while (remainingToRemove > 0 && !Slots[i].IsEmpty)
                 {
@@ -199,20 +148,13 @@ public class Inventory : MonoBehaviour
 
             if (remainingToRemove <= 0) break;
         }
-
-        if (_playerManager != null && _playerManager.inventoryUI != null)
-        {
-            _playerManager.inventoryUI.UpdateUI();
-        }
     }
 
     public bool CanAffordRecipe(Recipe recipe)
     {
-        if (recipe == null || recipe.requiredItems == null) return false;
-
         foreach (var requiredItem in recipe.requiredItems)
         {
-            if (requiredItem == null || !HasItems(requiredItem.itemData, requiredItem.requiredCount))
+            if (!HasItems(requiredItem.itemData, requiredItem.requiredCount))
                 return false;
         }
         return true;

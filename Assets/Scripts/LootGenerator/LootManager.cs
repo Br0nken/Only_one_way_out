@@ -75,7 +75,7 @@ public class LootManager : MonoBehaviour
 
                 if (item.prefab == null)
                 {
-                    Debug.LogWarning($"No prefab for {item.itemName}");
+                    LevelGenLog.Warn($"No prefab for {item.itemName}");
                     continue;
                 }
 
@@ -83,10 +83,10 @@ public class LootManager : MonoBehaviour
                 totalSpawned++;
             }
 
-            Debug.Log($"[{zone}] заспавнено: {spawnCount}");
+            LevelGenLog.Log($"[{zone}] заспавнено: {spawnCount}");
         }
 
-        Debug.Log($"Всего заспавнено лута: {totalSpawned} / {totalLootCount}");
+        LevelGenLog.Log($"Всего заспавнено лута: {totalSpawned} / {totalLootCount}");
     }
 
     private bool ConvertZone(ItemData item, RoomZoneType zone)

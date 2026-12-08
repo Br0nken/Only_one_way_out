@@ -29,6 +29,9 @@ public class MonsterManager : MonoBehaviour
     // ДОБАВЬ НОВЫЙ МЕТОД:
     private IEnumerator EnableMonsterCoroutine()
     {
+        // Уровень ещё генерируется: комнат и графа пока нет
+        if (LevelGeneratorCoordinator.IsLevelLoading) yield break;
+
         // Кадр 1: даём завершиться другим операциям (свет, звуки)
         yield return null;
 
@@ -41,7 +44,7 @@ public class MonsterManager : MonoBehaviour
 
         if (allRooms == null || allRooms.Count == 0)
         {
-            Debug.LogWarning("Нет комнат для спавна монстра");
+            LevelGenLog.Warn("Нет комнат для спавна монстра");
             yield break;
         }
 
@@ -61,7 +64,7 @@ public class MonsterManager : MonoBehaviour
 
         if (playerRoom == null)
         {
-            Debug.LogWarning("Игрок не в комнате, беру случайную");
+            LevelGenLog.Warn("Игрок не в комнате, беру случайную");
             playerRoom = allRooms[Random.Range(0, allRooms.Count)];
         }
 
@@ -90,10 +93,10 @@ public class MonsterManager : MonoBehaviour
         if (warmupTarget != default)
         {
             List<Vector2Int> testPath = MonsterPathfinder.Instance.FindPath(spawnTile, warmupTarget);
-            Debug.Log($"[Monster] Прогрев кэша: путь из {testPath?.Count ?? 0} шагов");
+            LevelGenLog.Log($"[Monster] Прогрев кэша: путь из {testPath?.Count ?? 0} шагов");
         }
 
-        Debug.Log("[Monster] Спавн завершён без лагов");
+        LevelGenLog.Log("[Monster] Спавн завершён без лагов");
     }
 
     private Vector2Int GetWarmupTarget(RoomData spawnRoom, RoomData playerRoom)
@@ -121,7 +124,7 @@ public class MonsterManager : MonoBehaviour
     {
         if (GridManager.RoomTiles.Count > 0) return;
 
-        Debug.Log("Заполняем GridManager вручную...");
+        LevelGenLog.Log("Заполняем GridManager вручную...");
 
         foreach (var room in allRooms)
         {
@@ -149,7 +152,7 @@ public class MonsterManager : MonoBehaviour
             }
         }
 
-        Debug.Log($"GridManager заполнен: RoomTiles={GridManager.RoomTiles.Count}, CorridorTiles={GridManager.CorridorTiles.Count}");
+        LevelGenLog.Log($"GridManager заполнен: RoomTiles={GridManager.RoomTiles.Count}, CorridorTiles={GridManager.CorridorTiles.Count}");
     }
 
     RoomData FindPlayerRoom(Vector2Int playerTile)
@@ -202,7 +205,7 @@ public class MonsterManager : MonoBehaviour
     private void SpawnMonsterAtTile(Vector2Int tile, RoomData room)
     {
         Vector3 worldPos = MonsterPathfinder.Instance.GridToWorld(tile);
-        Debug.Log($"Спавн монстра: тайл {tile}, позиция {worldPos}, комната {room.WorldPosition}");
+        LevelGenLog.Log($"Спавн монстра: тайл {tile}, позиция {worldPos}, комната {room.WorldPosition}");
 
         currentMonster = Instantiate(monsterObject, worldPos, Quaternion.identity);
 
@@ -244,6 +247,6 @@ public class MonsterManager : MonoBehaviour
     public void SetGeneratedRooms(List<RoomData> rooms)
     {
         allRooms = rooms;
-        Debug.Log($"MonsterManager получил {rooms.Count} комнат");
+        LevelGenLog.Log($"MonsterManager получил {rooms.Count} комнат");
     }
 }

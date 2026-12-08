@@ -139,7 +139,7 @@ public class MinimapManager : MonoBehaviour
             }
         }
 
-        Debug.Log($"[Minimap] Created {roomTiles.Count} room tiles + {corridorTiles.Count} corridor tiles");
+        LevelGenLog.Log($"[Minimap] Created {roomTiles.Count} room tiles + {corridorTiles.Count} corridor tiles");
     }
 
     private GameObject CreateTileQuad(string name, Vector3 position, Color color)

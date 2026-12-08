@@ -18,7 +18,7 @@ public class MonsterPathfinder : MonoBehaviour
     public void ClearCache()
     {
         nodeCache.Clear();
-        Debug.Log("[Pathfinder] Кэш очищен");
+        LevelGenLog.Log("[Pathfinder] Кэш очищен");
     }
 
     public bool IsTileWalkable(Vector2Int gridPos)
@@ -36,13 +36,13 @@ public class MonsterPathfinder : MonoBehaviour
 
         if (!IsTileWalkable(start))
         {
-            Debug.LogWarning($"[Pathfinder] Старт {start} не проходим! В комнате: {GridManager.RoomTiles.Contains(start)}, В коридоре: {GridManager.CorridorTiles.Contains(start)}");
+            LevelGenLog.Warn($"[Pathfinder] Старт {start} не проходим! В комнате: {GridManager.RoomTiles.Contains(start)}, В коридоре: {GridManager.CorridorTiles.Contains(start)}");
             return null;
         }
 
         if (!IsTileWalkable(target))
         {
-            Debug.LogWarning($"[Pathfinder] Цель {target} не проходима! В комнате: {GridManager.RoomTiles.Contains(target)}, В коридоре: {GridManager.CorridorTiles.Contains(target)}");
+            LevelGenLog.Warn($"[Pathfinder] Цель {target} не проходима! В комнате: {GridManager.RoomTiles.Contains(target)}, В коридоре: {GridManager.CorridorTiles.Contains(target)}");
             return null;
         }
 
@@ -72,12 +72,12 @@ public class MonsterPathfinder : MonoBehaviour
 
                 if (path != null && path.Count > 0)
                 {
-                    Debug.Log($"[Pathfinder] Путь найден! Шагов: {path.Count}");
+                    LevelGenLog.Log($"[Pathfinder] Путь найден! Шагов: {path.Count}");
                     return path;
                 }
                 else
                 {
-                    Debug.LogWarning($"[Pathfinder] Путь не прошёл валидацию!");
+                    LevelGenLog.Warn($"[Pathfinder] Путь не прошёл валидацию!");
                     return null;
                 }
             }
@@ -115,7 +115,7 @@ public class MonsterPathfinder : MonoBehaviour
             }
         }
 
-        Debug.LogWarning($"[Pathfinder] Путь не найден от {start} до {target}");
+        LevelGenLog.Warn($"[Pathfinder] Путь не найден от {start} до {target}");
         return null;
     }
 

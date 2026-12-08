@@ -8,6 +8,12 @@ public static class GridManager
     public static HashSet<Vector2Int> RoomTiles { get; private set; } = new HashSet<Vector2Int>();
     public static HashSet<(Vector2Int, Vector2Int)> TileConnections = new HashSet<(Vector2Int, Vector2Int)>();
 
+    // Р Р°РЅСЊС€Рµ РЅР° РєР°Р¶РґС‹Р№ С‚Р°Р№Р» СЃРѕР·РґР°РІР°Р»СЃСЏ РЅРѕРІС‹Р№ Vector2Int[4]
+    private static readonly Vector2Int[] Dirs =
+    {
+        Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down
+    };
+
     public static void RegisterRoom(RoomData room)
     {
         foreach (var tile in room.OccupiedTiles)
@@ -29,7 +35,7 @@ public static class GridManager
 
     public static void RegisterTileConnection(Vector2Int a, Vector2Int b)
     {
-        // Нормализуем порядок для избежания дубликатов
+        // РќРѕСЂРјР°Р»РёР·СѓРµРј РїРѕСЂСЏРґРѕРє РґР»СЏ РёР·Р±РµР¶Р°РЅРёСЏ РґСѓР±Р»РёРєР°С‚РѕРІ
         var hashA = a.GetHashCode();
         var hashB = b.GetHashCode();
 
@@ -43,7 +49,7 @@ public static class GridManager
         }
         else
         {
-            // Хеши равны, сравниваем координаты
+            // РҐРµС€Рё СЂР°РІРЅС‹, СЃСЂР°РІРЅРёРІР°РµРј РєРѕРѕСЂРґРёРЅР°С‚С‹
             if (a.x < b.x || (a.x == b.x && a.y < b.y))
             {
                 TileConnections.Add((a, b));
@@ -85,30 +91,25 @@ public static class GridManager
     {
         TileConnections.Clear();
 
-        Debug.Log("[GridManager] === НАЧАЛО АВТОРЕГИСТРАЦИИ СОЕДИНЕНИЙ ===");
+        LevelGenLog.Log("[GridManager] === РќРђР§РђР›Рћ РђР’РўРћР Р•Р“РРЎРўР РђР¦РР РЎРћР•Р”РРќР•РќРР™ ===");
 
-        // 1. Регистрируем соединения ТОЛЬКО внутри комнат (между их тайлами)
+        // 1. РЎРѕРµРґРёРЅРµРЅРёСЏ РўРћР›Р¬РљРћ РІРЅСѓС‚СЂРё РєРѕРјРЅР°С‚ (РјРµР¶РґСѓ РёС… С‚Р°Р№Р»Р°РјРё).
+        // Р Р°РЅСЊС€Рµ Contains РІС‹РїРѕР»РЅСЏР»СЃСЏ РїРѕ List (O(n) РЅР° РєР°Р¶РґСѓСЋ РїСЂРѕРІРµСЂРєСѓ), С‚РµРїРµСЂСЊ РїРѕ HashSet.
+        var roomSet = new HashSet<Vector2Int>();
         foreach (var room in rooms)
         {
-            List<Vector2Int> roomWorldTiles = new List<Vector2Int>();
+            roomSet.Clear();
             foreach (var localTile in room.OccupiedTiles)
             {
-                roomWorldTiles.Add(room.WorldPosition + localTile);
+                roomSet.Add(room.WorldPosition + localTile);
             }
 
-            // Соединяем только если ОБА тайла принадлежат ЭТОЙ комнате
-            foreach (var tile in roomWorldTiles)
+            foreach (var tile in roomSet)
             {
-                Vector2Int[] neighbours = {
-                new Vector2Int(tile.x + 1, tile.y),
-                new Vector2Int(tile.x - 1, tile.y),
-                new Vector2Int(tile.x, tile.y + 1),
-                new Vector2Int(tile.x, tile.y - 1)
-            };
-
-                foreach (var neighbour in neighbours)
+                foreach (var dir in Dirs)
                 {
-                    if (roomWorldTiles.Contains(neighbour))
+                    Vector2Int neighbour = tile + dir;
+                    if (roomSet.Contains(neighbour))
                     {
                         RegisterTileConnection(tile, neighbour);
                     }
@@ -116,7 +117,7 @@ public static class GridManager
             }
         }
 
-        // 2. Регистрируем соединения внутри коридоров (по цепочке)
+        // 2. РЎРѕРµРґРёРЅРµРЅРёСЏ РІРЅСѓС‚СЂРё РєРѕСЂРёРґРѕСЂРѕРІ (РїРѕ С†РµРїРѕС‡РєРµ)
         foreach (var corridor in corridors)
         {
             for (int i = 0; i < corridor.Path.Count - 1; i++)
@@ -125,7 +126,7 @@ public static class GridManager
             }
         }
 
-        // 3. Регистрируем ТОЛЬКО соединения через ВЫХОДЫ комнат
+        // 3. РўРћР›Р¬РљРћ СЃРѕРµРґРёРЅРµРЅРёСЏ С‡РµСЂРµР· Р’Р«РҐРћР”Р« РєРѕРјРЅР°С‚
         foreach (var room in rooms)
         {
             foreach (var conn in room.Connections)
@@ -136,20 +137,19 @@ public static class GridManager
                     Vector2Int direction = DirectionUtils.ToVector2Int(conn.Direction);
                     Vector2Int outsideTile = exitTile + direction;
 
-                    // Соединяем только если снаружи есть коридор или другая комната
+                    // РЎРѕРµРґРёРЅСЏРµРј С‚РѕР»СЊРєРѕ РµСЃР»Рё СЃРЅР°СЂСѓР¶Рё РµСЃС‚СЊ РєРѕСЂРёРґРѕСЂ РёР»Рё РґСЂСѓРіР°СЏ РєРѕРјРЅР°С‚Р°
                     if (CorridorTiles.Contains(outsideTile) || RoomTiles.Contains(outsideTile))
                     {
                         RegisterTileConnection(exitTile, outsideTile);
-                        Debug.Log($"[GridManager] Выход: {exitTile} -> {outsideTile}");
+                        LevelGenLog.Log($"[GridManager] Р’С‹С…РѕРґ: {exitTile} -> {outsideTile}");
                     }
                 }
             }
         }
 
-        // 4. НЕ соединяем все соседние тайлы автоматически!
-        // Это предотвратит проход через стены
+        // 4. РќР• СЃРѕРµРґРёРЅСЏРµРј РІСЃРµ СЃРѕСЃРµРґРЅРёРµ С‚Р°Р№Р»С‹ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё - СЌС‚Рѕ РїСЂРµРґРѕС‚РІСЂР°С‰Р°РµС‚ РїСЂРѕС…РѕРґ С‡РµСЂРµР· СЃС‚РµРЅС‹
 
-        Debug.Log($"[GridManager] Зарегистрировано соединений: {TileConnections.Count}");
+        LevelGenLog.Log($"[GridManager] Р—Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅРѕ СЃРѕРµРґРёРЅРµРЅРёР№: {TileConnections.Count}");
     }
 
     public static void ClearGrid()
@@ -158,15 +158,17 @@ public static class GridManager
         CorridorTiles.Clear();
         RoomTiles.Clear();
         TileConnections.Clear();
-        Debug.Log("[GridManager] Сетка полностью очищена");
+        LevelGenLog.Log("[GridManager] РЎРµС‚РєР° РїРѕР»РЅРѕСЃС‚СЊСЋ РѕС‡РёС‰РµРЅР°");
     }
 
+    // Р’С‹Р·РѕРІ РІС‹СЂРµР·Р°РµС‚СЃСЏ РєРѕРјРїРёР»СЏС‚РѕСЂРѕРј Р±РµР· СЃРёРјРІРѕР»Р° LEVELGEN_LOGS
+    [System.Diagnostics.Conditional("LEVELGEN_LOGS")]
     public static void DebugPrintConnections()
     {
-        Debug.Log($"[GridManager] === ВСЕ СОЕДИНЕНИЯ ({TileConnections.Count}) ===");
+        UnityEngine.Debug.Log($"[GridManager] === Р’РЎР• РЎРћР•Р”РРќР•РќРРЇ ({TileConnections.Count}) ===");
         foreach (var conn in TileConnections)
         {
-            Debug.Log($"  {conn.Item1} <-> {conn.Item2}");
+            UnityEngine.Debug.Log($"  {conn.Item1} <-> {conn.Item2}");
         }
     }
 }

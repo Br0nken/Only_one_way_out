@@ -3,11 +3,123 @@
   "WorkspaceRootPath": "D:\\Only_one_way_out\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|D:\\Only_one_way_out\\assets\\scripts\\generations\\levelgeneratorcoordinator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\levelgeneratorcoordinator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomVisibilityManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:Assets\\Scripts\\Generations\\RoomVisibilityManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\lootgenerator\\lootmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\lootgenerator\\lootmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\other\\minimapmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\other\\minimapmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\other\\minimapcamera.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\other\\minimapcamera.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\other\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\other\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\other\\daynightcycle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\other\\daynightcycle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\monster\\monsterpathfinder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\monster\\monsterpathfinder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\monster\\monstermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\monster\\monstermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\monster\\monsteranimator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\monster\\monsteranimator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\monster\\monsterai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\monster\\monsterai.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\monster\\heap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\monster\\heap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\wallremover.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\wallremover.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\testlevelgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\testlevelgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\roomplacer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\roomplacer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\roomplacementutils.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\roomplacementutils.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\roomgraph.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\roomgraph.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\roomdataholder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\roomdataholder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\roomdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\roomdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\roomconnectionutils.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\roomconnectionutils.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\levelgenlog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\levelgenlog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\leveldebuggizmos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\leveldebuggizmos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\gridmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\gridmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\directionutils.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\directionutils.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\corridordata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\corridordata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|D:\\Only_one_way_out\\assets\\scripts\\generations\\corridorconnector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\corridorconnector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\corridorbuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\corridorbuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\connectionpoint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\connectionpoint.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\items\\inventory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\items\\inventory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\player\\fovrenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|D:\\Only_one_way_out\\assets\\scripts\\player\\fovrenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\player\\fovrenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -15,19 +127,15 @@
       "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\items\\pickableobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\levelgeneratorcoordinator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\levelgeneratorcoordinator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\other\\quotaui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|D:\\Only_one_way_out\\assets\\scripts\\other\\quotaui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\other\\quotaui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\other\\quotapit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|D:\\Only_one_way_out\\assets\\scripts\\other\\quotapit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\other\\quotapit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\items\\inventoryui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|D:\\Only_one_way_out\\assets\\scripts\\items\\inventoryui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\items\\inventoryui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -35,16 +143,8 @@
       "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\items\\inventoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|d:\\only_one_way_out\\assets\\scripts\\generations\\corridorconnector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\generations\\corridorconnector.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|D:\\Only_one_way_out\\assets\\scripts\\items\\interfaces.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{34BA1F5D-D77C-ED19-2B2D-3E7F68E372FF}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\items\\interfaces.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomVisibilityManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Scripts\\Generations\\RoomVisibilityManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -54,11 +154,336 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 29,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LootManager.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\LootGenerator\\LootManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\LootGenerator\\LootManager.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\LootGenerator\\LootManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\LootGenerator\\LootManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:56:02.077Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MinimapManager.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Other\\MinimapManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Other\\MinimapManager.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Other\\MinimapManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Other\\MinimapManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:55:45.647Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MinimapCamera.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Other\\MinimapCamera.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Other\\MinimapCamera.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Other\\MinimapCamera.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Other\\MinimapCamera.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:55:42.846Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "GameManager.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Other\\GameManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Other\\GameManager.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Other\\GameManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Other\\GameManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:55:38.559Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 6,
+              "Title": "DayNightCycle.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Other\\DayNightCycle.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Other\\DayNightCycle.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Other\\DayNightCycle.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Other\\DayNightCycle.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:55:32.781Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MonsterPathfinder.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Monster\\MonsterPathfinder.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Monster\\MonsterPathfinder.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Monster\\MonsterPathfinder.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Monster\\MonsterPathfinder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:55:28.246Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MonsterManager.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Monster\\MonsterManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Monster\\MonsterManager.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Monster\\MonsterManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Monster\\MonsterManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:55:25.8Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MonsterAnimator.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Monster\\MonsterAnimator.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Monster\\MonsterAnimator.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Monster\\MonsterAnimator.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Monster\\MonsterAnimator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:55:23.157Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MonsterAI.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Monster\\MonsterAI.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Monster\\MonsterAI.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Monster\\MonsterAI.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Monster\\MonsterAI.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:55:20.591Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Heap.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Monster\\Heap.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Monster\\Heap.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Monster\\Heap.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Monster\\Heap.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:55:16.881Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "WallRemover.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\WallRemover.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\WallRemover.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\WallRemover.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\WallRemover.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:55:09.474Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "TestLevelGenerator.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\TestLevelGenerator.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\TestLevelGenerator.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\TestLevelGenerator.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\TestLevelGenerator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:55:07.239Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "RoomPlacer.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomPlacer.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\RoomPlacer.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomPlacer.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\RoomPlacer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:55:02.391Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "RoomPlacementUtils.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomPlacementUtils.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\RoomPlacementUtils.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomPlacementUtils.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\RoomPlacementUtils.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:54:59.674Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "RoomGraph.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomGraph.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\RoomGraph.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomGraph.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\RoomGraph.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:54:57.166Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "RoomDataHolder.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomDataHolder.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\RoomDataHolder.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomDataHolder.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\RoomDataHolder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:54:54.018Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "RoomData.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomData.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\RoomData.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomData.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\RoomData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:54:51.765Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "RoomConnectionUtils.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomConnectionUtils.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\RoomConnectionUtils.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomConnectionUtils.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\RoomConnectionUtils.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:54:49.223Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "LevelGenLog.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\LevelGenLog.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\LevelGenLog.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\LevelGenLog.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\LevelGenLog.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:54:46.019Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "LevelDebugGizmos.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\LevelDebugGizmos.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\LevelDebugGizmos.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\LevelDebugGizmos.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\LevelDebugGizmos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:54:40.583Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "GridManager.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\GridManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\GridManager.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\GridManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\GridManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:54:37.796Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "DirectionUtils.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\DirectionUtils.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\DirectionUtils.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\DirectionUtils.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\DirectionUtils.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:54:34.325Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "CorridorData.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\CorridorData.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\CorridorData.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\CorridorData.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\CorridorData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:54:31.603Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "CorridorBuilder.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\CorridorBuilder.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\CorridorBuilder.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\CorridorBuilder.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\CorridorBuilder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:54:23.728Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ConnectionPoint.cs",
+              "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\ConnectionPoint.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\ConnectionPoint.cs",
+              "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\ConnectionPoint.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Generations\\ConnectionPoint.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T15:54:17.621Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
               "Title": "InventoryUI.cs",
               "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Items\\InventoryUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\InventoryUI.cs",
@@ -66,12 +491,11 @@
               "RelativeToolTip": "Assets\\Scripts\\Items\\InventoryUI.cs",
               "ViewState": "AgIAAEkAAAAAAAAAAAAmwGEAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T17:52:37.009Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-04T17:52:37.009Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 31,
               "Title": "QuotaUI.cs",
               "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Other\\QuotaUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Other\\QuotaUI.cs",
@@ -79,12 +503,11 @@
               "RelativeToolTip": "Assets\\Scripts\\Other\\QuotaUI.cs",
               "ViewState": "AgIAAEgAAAAAAAAAAAAmwGAAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T17:50:36.056Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-04T17:50:36.056Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 32,
               "Title": "QuotaPit.cs",
               "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Other\\QuotaPit.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Other\\QuotaPit.cs",
@@ -92,38 +515,37 @@
               "RelativeToolTip": "Assets\\Scripts\\Other\\QuotaPit.cs",
               "ViewState": "AgIAABkAAAAAAAAAAAAmwDEAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T17:50:34.691Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-04T17:50:34.691Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 28,
               "Title": "Inventory.cs",
               "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Items\\Inventory.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\Inventory.cs",
               "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Items\\Inventory.cs",
               "RelativeToolTip": "Assets\\Scripts\\Items\\Inventory.cs",
-              "ViewState": "AgIAAMYAAAAAAAAAAAAmwNsAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAADkAAAAAAAAAAAAcwKEAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T17:48:05.014Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
               "Title": "LevelGeneratorCoordinator.cs",
               "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\LevelGeneratorCoordinator.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\LevelGeneratorCoordinator.cs",
               "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\LevelGeneratorCoordinator.cs",
               "RelativeToolTip": "Assets\\Scripts\\Generations\\LevelGeneratorCoordinator.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAWAAAAAAAAAA==",
+              "ViewState": "AgIAAFIAAAAAAAAAAADwv1cAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T17:17:48.116Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 25,
               "Title": "CorridorConnector.cs",
               "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\CorridorConnector.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\CorridorConnector.cs",
@@ -136,7 +558,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 29,
               "Title": "FOVRenderer.cs",
               "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Player\\FOVRenderer.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Player\\FOVRenderer.cs",
@@ -144,12 +566,11 @@
               "RelativeToolTip": "Assets\\Scripts\\Player\\FOVRenderer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAANkAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T11:23:34.573Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-03T11:23:34.573Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 30,
               "Title": "PickableObject.cs",
               "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Items\\PickableObject.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\PickableObject.cs",
@@ -157,12 +578,11 @@
               "RelativeToolTip": "Assets\\Scripts\\Items\\PickableObject.cs",
               "ViewState": "AgIAAG4AAAAAAAAAAAAmwIYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T11:17:40.21Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-03T11:17:40.21Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 35,
               "Title": "Interfaces.cs",
               "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Items\\Interfaces.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\Interfaces.cs",
@@ -174,7 +594,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 34,
               "Title": "InventoryItem.cs",
               "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Items\\InventoryItem.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\InventoryItem.cs",
@@ -182,20 +602,20 @@
               "RelativeToolTip": "Assets\\Scripts\\Items\\InventoryItem.cs",
               "ViewState": "AgIAACUAAAAAAAAAAAAUwC0AAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T11:16:47.842Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-03T11:16:47.842Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 1,
               "Title": "RoomVisibilityManager.cs",
               "DocumentMoniker": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomVisibilityManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Generations\\RoomVisibilityManager.cs",
               "ToolTip": "D:\\Only_one_way_out\\Assets\\Scripts\\Generations\\RoomVisibilityManager.cs",
               "RelativeToolTip": "Assets\\Scripts\\Generations\\RoomVisibilityManager.cs",
-              "ViewState": "AgIAAD4AAAAAAAAAAAAUwFcAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T11:08:11.05Z"
+              "WhenOpened": "2026-12-03T11:08:11.05Z",
+              "EditorCaption": ""
             }
           ]
         }

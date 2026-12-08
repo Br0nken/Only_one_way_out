@@ -23,14 +23,12 @@ public class QuotaPit : MonoBehaviour, IInteractable
         if (slot >= inv.Slots.Count) return;
 
         var inventoryItem = inv.Slots[slot];
-        if (inventoryItem == null || inventoryItem.IsEmpty) return;
+        if (inventoryItem == null) return;
 
-        var itemData = inventoryItem.ItemData != null
-            ? inventoryItem.ItemData
-            : (inventoryItem.Items[0] as PickableObject)?.ItemData;
-        if (itemData == null) return;
+        var pickable = inventoryItem.Items[0] as PickableObject;
+        if (pickable == null) return;
 
-        int value = itemData.value;
+        int value = pickable.ItemData.value;
 
         QuotaManager.Instance.AddValue(value);
 

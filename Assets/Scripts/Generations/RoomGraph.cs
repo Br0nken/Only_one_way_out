@@ -34,7 +34,7 @@ public class RoomGraph : MonoBehaviour
         // Запоминаем коридорные тайлы
         corridorTiles = new HashSet<Vector2Int>(GridManager.CorridorTiles);
 
-        Debug.Log($"Построен граф: {rooms.Count} комнат, {roomPairs.Count} соединений, {corridorTiles.Count} коридорных тайлов");
+        LevelGenLog.Log($"Построен граф: {rooms.Count} комнат, {roomPairs.Count} соединений, {corridorTiles.Count} коридорных тайлов");
     }
 
     // Определяем зону (комната или коридор)
